@@ -12,12 +12,14 @@ export function Hero() {
     >
       <div className="wrap flex min-h-0 flex-1 flex-col">
         {/* status rail */}
-        <div data-hero-rail data-hide className="label order-[-2] flex flex-col gap-1 border-b border-line py-3 text-muted md:flex-row md:items-center md:justify-between lg:order-none lg:py-[min(0.75rem,1.4svh)]">
-          <span className="flex items-start gap-2 md:items-center">
-            <span className="mt-[0.4em] h-2 w-2 shrink-0 rounded-full bg-accent md:mt-0" aria-hidden="true" />
-            {site.availability}
+        <div data-hero-rail data-hide className="label order-[-2] flex items-center justify-between border-b border-line py-3 text-muted lg:order-none lg:py-[min(0.75rem,1.4svh)]">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            <span className="md:hidden">{site.availabilityShort}</span>
+            <span className="hidden md:inline">{site.availability}</span>
           </span>
-          <span className="pl-4 md:pl-0">{site.workMode}</span>
+          {/* on phones the location lives in the menu */}
+          <span className="hidden md:inline">{site.workMode}</span>
           <span className="hidden md:inline">
             Local <LocalClock />
           </span>

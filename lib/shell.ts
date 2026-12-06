@@ -565,7 +565,7 @@ export function createShell(io: ShellIO) {
           ['Uptime', `6+ years, ${uptime()} this session`],
           ['Shell', 'bash (with opinions)'],
           ['Packages', 'NestJS, Hasura, PostgreSQL, Redis, K8s, AWS'],
-          ['Location', `${site.location}, ${site.workMode.toLowerCase()}`],
+          ['Location', site.workMode],
         ]
         art.forEach((a, i) => {
           const [k, v] = info[i] ?? ['', '']

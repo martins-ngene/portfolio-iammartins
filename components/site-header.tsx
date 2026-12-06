@@ -98,9 +98,16 @@ export function SiteHeader() {
               </li>
             ))}
           </ul>
-          <a href={`mailto:${site.email}`} className="label mt-auto text-muted">
-            {site.email}
-          </a>
+          <div className="label mt-auto flex flex-col gap-2 text-muted">
+            <p className="flex items-start gap-2 text-fg">
+              <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              {site.availability}
+            </p>
+            <p className="pl-4">{site.workMode}</p>
+            <a href={`mailto:${site.email}`} className="pl-4 underline decoration-accent underline-offset-4">
+              {site.email}
+            </a>
+          </div>
         </nav>
       </div>
     </>
