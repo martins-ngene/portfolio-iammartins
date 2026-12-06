@@ -78,7 +78,7 @@ function intro() {
     const n = { v: 0 }
     tl.to(n, {
       v: 100,
-      duration: 2.0,
+      duration: 4.1,
       ease: 'none', // keeps pace with the boot log lines
       onUpdate: () => count && (count.textContent = String(Math.round(n.v)).padStart(3, '0')),
     })

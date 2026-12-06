@@ -200,9 +200,9 @@
   padding: clamp(1rem, 3vw, 2rem);
   overflow: hidden;
 }
-.motion .boot { display: block; animation: boot-safety 0s linear 4.5s forwards; }
+.motion .boot { display: block; animation: boot-safety 0s linear 6.5s forwards; }
 @keyframes boot-safety { to { visibility: hidden; } }
-.boot-line { opacity: 0; animation: boot-line 1ms linear forwards; animation-delay: calc(var(--i) * 125ms); white-space: pre; }
+.boot-line { opacity: 0; animation: boot-line 1ms linear forwards; animation-delay: calc(var(--i) * 220ms); white-space: pre; }
 @keyframes boot-line { to { opacity: 1; } }
 
 /* Clip stray horizontal motion without breaking sticky (clip is not a scroll container) */
