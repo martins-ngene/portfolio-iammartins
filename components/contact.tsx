@@ -9,7 +9,7 @@ export function Contact() {
         <p className="label mb-6 text-black" aria-hidden="true">
           $ ssh martins@iammartins.com
         </p>
-        <h2 id="contact-title" data-split-scrub className="display text-[clamp(3rem,14.5vw,18rem)]">
+        <h2 id="contact-title" data-split-scrub className="display text-[clamp(2.4rem,15vw,16rem)] whitespace-nowrap">
           Let&rsquo;s talk.
         </h2>
 

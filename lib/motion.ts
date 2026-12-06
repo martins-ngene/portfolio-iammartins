@@ -94,7 +94,7 @@ function intro() {
   if (!hero) return
   const title = $$('[data-split]', hero)
   show(title)
-  const splits = title.map((el) => SplitText.create(el, { type: 'chars,words', mask: 'words', aria: 'none' }))
+  const splits = title.map((el) => SplitText.create(el, { type: 'chars,words', mask: 'words', aria: 'none', charsClass: 'ch', wordsClass: 'wd' }))
   const chars = splits.flatMap((s) => s.chars)
   const box = $('[data-hero-box]', hero)
   const navItems = $$('[data-nav-item]')
@@ -104,7 +104,7 @@ function intro() {
   const globe = $('[data-hero-globe]', hero)
   show([box, rail, copy, cta, globe].filter(Boolean) as Element[])
 
-  const copySplit = copy ? SplitText.create(copy, { type: 'lines', mask: 'lines', aria: 'none' }) : null
+  const copySplit = copy ? SplitText.create(copy, { type: 'lines', mask: 'lines', aria: 'none', charsClass: 'ch', wordsClass: 'wd' }) : null
 
   const at = boot && !booted ? '-=0.55' : 0.1
   tl.from(chars, { yPercent: 110, duration: 1.25, stagger: { amount: 0.35 } }, at)
@@ -195,6 +195,8 @@ function splits() {
       type: 'chars,words',
       mask: 'words',
       aria: 'none',
+      charsClass: 'ch',
+      wordsClass: 'wd',
       autoSplit: true,
       onSplit: (self) =>
         gsap.from(self.chars, {
@@ -212,6 +214,8 @@ function splits() {
       type: 'lines',
       mask: 'lines',
       aria: 'none',
+      charsClass: 'ch',
+      wordsClass: 'wd',
       autoSplit: true,
       onSplit: (self) =>
         gsap.from(self.lines, {
@@ -232,7 +236,7 @@ function splits() {
   })
   const fw = $('[data-footer-word]')
   if (fw) {
-    const s = SplitText.create(fw, { type: 'chars', mask: 'chars', aria: 'none' })
+    const s = SplitText.create(fw, { type: 'words,chars', mask: 'chars', aria: 'none', charsClass: 'ch', wordsClass: 'wd' })
     gsap.from(s.chars, { yPercent: 100, duration: 1.2, ease: 'primary', stagger: 0.05, scrollTrigger: { trigger: fw, start: 'top 95%', once: true } })
   }
 }
@@ -459,7 +463,7 @@ function cards() {
 function contact() {
   const el = $('[data-split-scrub]')
   if (!el) return
-  const s = SplitText.create(el, { type: 'chars', mask: 'chars', aria: 'none' })
+  const s = SplitText.create(el, { type: 'words,chars', mask: 'chars', aria: 'none', charsClass: 'ch', wordsClass: 'wd' })
   gsap.from(s.chars, {
     yPercent: 100,
     ease: 'none',

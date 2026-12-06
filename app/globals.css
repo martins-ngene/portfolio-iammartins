@@ -183,8 +183,8 @@
 .motion [data-hide] { visibility: hidden; animation: reveal-safety 0s linear 4s forwards; }
 @keyframes reveal-safety { to { visibility: visible; } }
 
-/* split-text masks */
-.split-mask { overflow: clip; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+/* split-text masks: widen the clip box so tight letter-spacing never shaves glyph edges */
+.ch-mask, .wd-mask { padding-inline: 0.1em; margin-inline: -0.1em; }
 
 /* ---------- Boot preloader ---------- */
 .boot {
