@@ -5,8 +5,8 @@ import { site, socials } from '@/lib/content'
 import { ACCENT, ACCENT_INK_LIGHT, ACCENT_INK_DARK } from '@/lib/brand'
 import './globals.css'
 
-// Self-hosted Archivo variable (wght 100-900, wdth 62-125): one file covers
-// the extra-condensed black display type and the regular body text.
+// Self-hosted Archivo variable for
+// the body text.
 const archivo = localFont({
   src: './fonts/archivo-var.woff2',
   weight: '100 900',
@@ -17,14 +17,14 @@ const archivo = localFont({
   fallback: ['Arial Narrow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 })
 
-const plexMono = localFont({
-  src: [
-    { path: './fonts/plex-mono-400.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/plex-mono-500.woff2', weight: '500', style: 'normal' },
-  ],
+// JetBrains Mono variable (wght 100-800): display headlines at 800, labels at 400-500.
+const jbMono = localFont({
+  src: './fonts/jetbrains-mono-var.woff2',
+  weight: '100 800',
+  style: 'normal',
   display: 'swap',
-  variable: '--font-plex-mono',
-  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+  variable: '--font-jb-mono',
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
 })
 
 export const metadata: Metadata = {
@@ -163,7 +163,7 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" data-theme="light" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
+    <html lang="en" data-theme="light" className={`${archivo.variable} ${jbMono.variable}`} suppressHydrationWarning>
       <head>
         {/* Runs before paint: theme (saved or system) and motion gating, so nothing flashes. */}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />

@@ -32,7 +32,7 @@ export function Projects() {
                     {p.status}
                   </span>
                 </div>
-                <h3 id={`p-${p.slug}`} className="display mt-8 text-[clamp(3.2rem,7vw,7.5rem)]">
+                <h3 id={`p-${p.slug}`} className="display mt-8 text-[clamp(2.1rem,4.6vw,5.6rem)]">
                   {p.name}
                 </h3>
                 <p className="title mt-4 max-w-[26ch] text-[clamp(1.35rem,2vw,1.9rem)]">{p.oneLiner}</p>

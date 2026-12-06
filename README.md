@@ -8,7 +8,7 @@ White or black (follows the visitor's system theme, with a toggle), orange and b
 
 - Next.js 16 (App Router), fully static output
 - React 19, TypeScript, Tailwind CSS v4
-- Self-hosted Archivo variable (display and body from one file) + IBM Plex Mono
+- Self-hosted JetBrains Mono variable (display headlines + labels) and Archivo variable (body text)
 - GSAP (ScrollTrigger, SplitText, DrawSVG, MotionPath, ScrambleText) + Lenis smooth scroll, loaded after first paint from `lib/motion.ts`
 - Canvas globe with a real coastline mask (`lib/land-mask.ts`, Natural Earth 110m)
 

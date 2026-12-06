@@ -87,7 +87,7 @@ export function Globe() {
       bg = cs.getPropertyValue('--bg').trim() || bg
       accent = cs.getPropertyValue('--accent').trim() || accent
       muted = cs.getPropertyValue('--muted').trim() || muted
-      mono = (cs.getPropertyValue('--font-plex-mono').trim() || 'ui-monospace') + ', monospace'
+      mono = (cs.getPropertyValue('--font-jb-mono').trim() || 'ui-monospace') + ', monospace'
     }
 
     const layout = () => {

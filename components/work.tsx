@@ -42,7 +42,7 @@ export function Work() {
                   {w.start} to {w.end}
                 </div>
                 <article className="lg:col-span-3 lg:pl-14">
-                  <h3 className="display text-[clamp(2.4rem,5vw,4.8rem)]">
+                  <h3 className="display text-[clamp(2rem,4vw,3.9rem)]">
                     <span data-split-scroll data-hide className="block">
                       {w.company}
                     </span>

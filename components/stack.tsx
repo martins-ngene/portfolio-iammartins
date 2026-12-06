@@ -33,7 +33,7 @@ export function Stack() {
               <li key={l.name} data-stack-row className="group lg:pl-8">
                 <div className="flex items-baseline gap-4 border-b border-white/10 py-1 lg:border-0">
                   <span className="label w-8 shrink-0 text-accent">L{total - i}</span>
-                  <span className="display text-[clamp(2.2rem,5.2vw,5.6rem)] whitespace-nowrap text-white/40 transition-colors duration-300 group-[.is-active]:text-white">
+                  <span className="display text-[clamp(1.7rem,min(4.1vw,7svh),4.6rem)] whitespace-nowrap text-white/40 transition-colors duration-300 group-[.is-active]:text-white">
                     {l.name}
                   </span>
                 </div>

@@ -4,7 +4,7 @@ import { ACCENT } from '@/lib/brand'
 /* Inferact-style live system diagram, black line art on a signal-orange panel.
    lib/motion.ts runs the packet loop and ties "manual hours" to scroll progress. */
 function Diagram() {
-  const mono = { fontFamily: 'var(--font-plex-mono)' }
+  const mono = { fontFamily: 'var(--font-jb-mono)' }
   return (
     <svg viewBox="0 0 720 440" className="h-auto w-full lg:h-full lg:max-h-full" role="img" aria-label="Invoice pipeline: invoices flow from an inbox through a webhook gateway, LLM validation and Postgres matching, then are either posted automatically or routed to the ops team as exceptions." style={mono}>
       <defs>
@@ -19,7 +19,7 @@ function Diagram() {
         {/* metrics */}
         <rect x="20" y="20" width="230" height="128" rx="6" fill={ACCENT} />
         <text x="34" y="44" fontSize="11" fill="#000" stroke="none">MANUAL HOURS / WEEK</text>
-        <text x="34" y="92" fontSize="44" fontWeight="700" fill="#000" stroke="none" data-pl-hours style={{ fontFamily: 'var(--font-archivo)', fontStretch: '62%' }}>25.0</text>
+        <text x="34" y="92" fontSize="40" fontWeight="800" fill="#000" stroke="none" data-pl-hours style={{ fontFamily: 'var(--font-jb-mono)', letterSpacing: '-0.04em' }}>25.0</text>
         <text x="34" y="116" fontSize="10" fill="#000" stroke="none">AUTO-RESOLVED</text>
         <rect x="130" y="108" width="104" height="9" />
         <rect x="131.5" y="109.5" width="40" height="6" fill="#000" stroke="none" data-pl-bar />
@@ -113,7 +113,7 @@ export function Pipeline() {
             <p className="label mb-4 text-muted lg:mb-[min(1rem,1.5svh)]" aria-hidden="true">
               <span className="text-accent">$</span> systemctl status invoice-pipeline
             </p>
-            <h2 id="pipeline-title" data-split-scroll data-hide className="display text-[clamp(2.8rem,6.4vw,7rem)] lg:text-[clamp(2.4rem,min(5.6vw,8.5svh),7rem)]">
+            <h2 id="pipeline-title" data-split-scroll data-hide className="display text-[clamp(2rem,6vw,5.5rem)] lg:text-[clamp(1.9rem,min(4.2vw,7svh),5.2rem)]">
               {pipeline.title}
             </h2>
           </div>

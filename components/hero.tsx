@@ -49,7 +49,7 @@ export function Hero() {
         <h1
           id="hero-title"
           data-hero-title
-          className="display relative order-[-1] -mb-[0.06em] pt-5 pb-[clamp(0.75rem,2vw,1.5rem)] lg:order-none lg:pt-0 text-[clamp(3.6rem,9.6vw,12rem)] lg:text-[clamp(4rem,min(9.6vw,15.5svh),12rem)] lg:max-w-[8.8em] text-fg"
+          className="display relative order-[-1] -mb-[0.06em] pt-5 pb-[clamp(0.75rem,2vw,1.5rem)] lg:order-none lg:pt-0 text-[clamp(2.5rem,10.5vw,12rem)] lg:text-[clamp(3rem,min(7.3vw,13.5svh),10rem)] lg:max-w-[10.6em] text-fg"
         >
           <span className="sr-only">Martins Ngene, senior full stack engineer: </span>
           <span data-split data-hide>

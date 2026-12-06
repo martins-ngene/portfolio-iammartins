@@ -14,7 +14,7 @@ export function SectionTitle({ id, command, title, lede, invert }: Props) {
         <p className={`label mb-5 ${invert ? 'text-white/60' : 'text-muted'}`} aria-hidden="true">
           <span className="text-accent">$</span> {command}
         </p>
-        <h2 id={id} data-split-scroll data-hide className="display text-[clamp(3.4rem,9vw,9.5rem)]">
+        <h2 id={id} data-split-scroll data-hide className="display text-[clamp(2.4rem,6.6vw,7.4rem)]">
           {title}
         </h2>
       </div>

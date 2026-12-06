@@ -10,7 +10,7 @@ function Row({ reverse }: { reverse?: boolean }) {
             {items.map((m, i) => (
               <span key={`${k}-${i}`} className="flex items-center">
                 <span
-                  className={`display px-[0.35em] text-[clamp(2.6rem,6vw,6rem)] ${reverse ? 'text-transparent [-webkit-text-stroke:1.5px_var(--fg)]' : ''}`}
+                  className={`display px-[0.35em] text-[clamp(2rem,4.6vw,4.8rem)] ${reverse ? 'text-transparent [-webkit-text-stroke:1.5px_var(--fg)]' : ''}`}
                 >
                   {m}
                 </span>
@@ -41,7 +41,7 @@ export function About() {
         <h2 id="about-title" className="sr-only">
           About Martins
         </h2>
-        <p data-spread className="display flex justify-between text-[7.8vw]">
+        <p data-spread className="display flex justify-between text-[6vw]">
           <span className="sr-only">Shipping systems since 2020</span>
           {['Shipping', 'systems', 'since', '2020'].map((w) => (
             <span key={w} data-spread-word aria-hidden="true">
@@ -60,7 +60,7 @@ export function About() {
             {proof.map((p) => (
               <div key={p.label} className="flex flex-col-reverse border-t border-line-strong pt-4">
                 <dt className="label mt-2 block text-muted">{p.label}</dt>
-                <dd className="display text-[clamp(3rem,6vw,5.5rem)]">
+                <dd className="display text-[clamp(2.4rem,4.6vw,4.4rem)]">
                   {p.prefix}
                   <span data-counter={p.value}>{p.value}</span>
                   <span className="text-accent">{p.suffix}</span>

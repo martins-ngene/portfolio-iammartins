@@ -91,7 +91,7 @@ export function SiteHeader() {
                   href={item.href}
                   onClick={() => setOpen(false)}
                   {...('external' in item && item.external ? { target: '_blank', rel: 'noopener' } : {})}
-                  className="display flex min-h-16 items-center py-3 text-[3.25rem]"
+                  className="display flex min-h-16 items-center py-3 text-[2.4rem]"
                 >
                   {item.label}
                 </a>

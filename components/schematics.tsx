@@ -29,7 +29,7 @@ const Flow = ({ d }: { d: string }) => (
 
 function Frame({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <svg viewBox="0 0 480 270" role="img" aria-label={title} className="h-auto w-full" style={{ fontFamily: 'var(--font-plex-mono)' }}>
+    <svg viewBox="0 0 480 270" role="img" aria-label={title} className="h-auto w-full" style={{ fontFamily: 'var(--font-jb-mono)' }}>
       {children}
     </svg>
   )
