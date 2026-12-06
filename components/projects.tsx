@@ -1,6 +1,7 @@
 import { projects } from '@/lib/content'
 import { SectionTitle } from './section-title'
 import { Schematic } from './schematics'
+import { Roll, ArrowOut } from './btn-parts'
 
 export function Projects() {
   return (
@@ -57,7 +58,8 @@ export function Projects() {
                     <div className="flex flex-wrap gap-2">
                       {p.links.map((l, k) => (
                         <a key={l.href} href={l.href} target="_blank" rel="noopener" className={`btn ${k === 0 ? 'btn-ink' : 'btn-line'}`}>
-                          {l.label}
+                          <Roll>{l.label}</Roll>
+                          <ArrowOut />
                           <span className="sr-only"> for {p.name} (opens in a new tab)</span>
                         </a>
                       ))}

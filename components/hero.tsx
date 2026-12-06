@@ -1,6 +1,7 @@
 import { site } from '@/lib/content'
 import { Globe } from './globe'
 import { LocalClock } from './local-clock'
+import { Roll, ArrowOut, ArrowDown } from './btn-parts'
 
 export function Hero() {
   return (
@@ -34,10 +35,12 @@ export function Hero() {
             </p>
             <div data-hero-cta data-hide className="flex flex-wrap gap-3">
               <a href={`mailto:${site.email}`} className="btn btn-ink">
-                Email me
+                <Roll>Email me</Roll>
+                <ArrowOut />
               </a>
               <a href="#work" className="btn btn-line">
-                See the work
+                <Roll>See the work</Roll>
+                <ArrowDown />
               </a>
             </div>
           </div>

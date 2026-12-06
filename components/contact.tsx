@@ -1,6 +1,7 @@
 import { site, socials } from '@/lib/content'
 import { Terminal } from './terminal'
 import { CopyEmail } from './copy-email'
+import { Roll, ArrowOut } from './btn-parts'
 
 export function Contact() {
   return (
@@ -20,7 +21,8 @@ export function Contact() {
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
               <a href={`mailto:${site.email}`} className="btn btn-black">
-                {site.email}
+                <Roll>{site.email}</Roll>
+                <ArrowOut />
               </a>
               <CopyEmail email={site.email} />
             </div>

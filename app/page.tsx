@@ -9,6 +9,7 @@ import { Projects } from '@/components/projects'
 import { Contact } from '@/components/contact'
 import { Footer } from '@/components/footer'
 import { MotionRoot } from '@/components/motion-root'
+import { ButtonFX } from '@/components/button-fx'
 
 export default function Page() {
   return (
@@ -26,6 +27,7 @@ export default function Page() {
       </main>
       <Footer />
       <MotionRoot />
+      <ButtonFX />
     </>
   )
 }

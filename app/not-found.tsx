@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Roll } from '@/components/btn-parts'
 
 export const metadata: Metadata = {
   title: 'Route not found',
@@ -19,7 +20,7 @@ export default function NotFound() {
         <h1 className="display mt-8 text-[clamp(2.2rem,8vw,4.5rem)] text-fg">404, nothing at this address.</h1>
         <p className="mt-4 text-muted">The link may be old or mistyped. The rest of the network is up.</p>
         <a href="/" className="btn btn-accent mt-8">
-          Go to the homepage
+          <Roll>Go to the homepage</Roll>
         </a>
       </div>
     </main>

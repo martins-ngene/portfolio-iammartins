@@ -106,7 +106,7 @@ function intro() {
   tl.from(chars, { yPercent: 110, duration: 1.25, stagger: { amount: 0.35 } }, at)
     .from(box, { scale: 0, rotate: -90, duration: 1.1 }, '<0.15')
     .from(globe, { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.3 }, '<')
-    .from(navItems, { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.05 }, '<0.1')
+    .from(navItems, { y: 24, autoAlpha: 0, duration: 0.9, stagger: 0.05, clearProps: 'transform' }, '<0.1')
     .from(rail, { autoAlpha: 0, y: 12, duration: 0.8 }, '<0.1')
     .from(copySplit?.lines ?? [], { yPercent: 100, duration: 1, stagger: 0.07 }, '<0.1')
     .from(cta, { autoAlpha: 0, y: 20, duration: 0.9 }, '<0.2')

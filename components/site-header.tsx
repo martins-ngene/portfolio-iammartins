@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { site } from '@/lib/content'
 import { ThemeToggle } from './theme-toggle'
+import { Roll } from './btn-parts'
 
 const nav = [
   { label: 'Work', href: '#work' },
@@ -63,7 +64,7 @@ export function SiteHeader() {
               <ThemeToggle />
             </span>
             <a href="#contact" data-nav-item className="btn btn-accent hidden !min-h-10 !px-5 text-[0.875rem] sm:inline-flex">
-              Let&rsquo;s talk
+              <Roll>Let&rsquo;s talk</Roll>
             </a>
             <button
               type="button"
