@@ -152,6 +152,7 @@ export const projects: Project[] = [
     links: [
       { label: 'Open app', href: 'https://www.kryptwarden.xyz/dashboard' },
       { label: 'Docs', href: 'https://developers.kryptwarden.xyz' },
+      { label: 'Source', href: 'https://github.com/martins-ngene/kryptwarden' },
     ],
   },
   {
