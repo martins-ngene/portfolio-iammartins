@@ -565,7 +565,7 @@ export function createShell(io: ShellIO) {
           ['Uptime', `6+ years, ${uptime()} this session`],
           ['Shell', 'bash (with opinions)'],
           ['Packages', 'NestJS, Hasura, PostgreSQL, Redis, K8s, AWS'],
-          ['Location', site.location],
+          ['Location', `${site.location}, ${site.workMode.toLowerCase()}`],
         ]
         art.forEach((a, i) => {
           const [k, v] = info[i] ?? ['', '']
@@ -600,6 +600,7 @@ export function createShell(io: ShellIO) {
           o('     Loaded: loaded (/etc/systemd/system/martins.service; enabled)')
           o('     Active: active (running) since 2020; 6+ years ago')
           o(`     Status: "${site.availability}"`)
+          o(`       Mode: ${site.workMode}`)
           return { out, code: 0 }
         }
         if (unit === 'invoice-pipeline') {
@@ -657,6 +658,7 @@ export function createShell(io: ShellIO) {
             name: site.name,
             role: site.role,
             location: site.location,
+            work: site.workMode,
             since: 2020,
             available: true,
             email: site.email,
@@ -695,7 +697,7 @@ export function createShell(io: ShellIO) {
         if (sub === 'status') {
           o('On branch main')
           o('Changes to be committed:', 'ok')
-          o('        new file:   your-team.md   (open to senior roles and consulting)')
+          o('        new file:   your-team.md   (open to engineering-related positions and consulting)')
           return { out, code: 0 }
         }
         if (sub === 'blame') {

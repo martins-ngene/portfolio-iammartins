@@ -24,7 +24,7 @@ export function Work() {
               <span aria-hidden="true" className="absolute top-1 left-0 h-4 w-4 rounded-full border-2 border-dashed border-accent bg-bg lg:left-1/4" />
               <p className="label text-muted lg:pr-10 lg:text-right">next</p>
               <p className="label text-[0.875rem] lg:col-span-3 lg:pl-14">
-                <span className="text-accent-ink">(staged)</span> Your team. Open to senior roles and consulting.{' '}
+                <span className="text-accent-ink">(staged)</span> Your team. Open to engineering-related positions and consulting, remote or with relocation.{' '}
                 <a href="#contact" className="underline decoration-accent underline-offset-4">
                   Start a conversation
                 </a>
