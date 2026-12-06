@@ -351,3 +351,13 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes btn-ripple {
   to { transform: scale(1); opacity: 0; }
 }
+
+/* Clock tooltip */
+.clock-tip {
+  opacity: 0;
+  transform: translateY(-6px) scale(0.97);
+  transform-origin: top right;
+  pointer-events: none;
+  transition: opacity 180ms var(--ease-standard), transform 260ms var(--ease-primary);
+}
+.clock-tip.is-open { opacity: 1; transform: none; pointer-events: auto; }

@@ -1,6 +1,6 @@
 import { site } from '@/lib/content'
 import { Globe } from './globe'
-import { LocalClock } from './local-clock'
+import { ClockBadge } from './clock-badge'
 import { Roll, ArrowOut, ArrowDown } from './btn-parts'
 
 export function Hero() {
@@ -13,7 +13,7 @@ export function Hero() {
     >
       <div className="wrap flex min-h-0 flex-1 flex-col">
         {/* status rail */}
-        <div data-hero-rail data-hide className="label order-[-2] flex items-center justify-between border-b border-line py-3 text-muted lg:order-none lg:py-[min(0.75rem,1.4svh)]">
+        <div data-hero-rail data-hide className="label relative z-30 order-[-2] flex items-center justify-between border-b border-line py-3 text-muted lg:order-none lg:py-[min(0.75rem,1.4svh)]">
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
             <span className="md:hidden">{site.availabilityShort}</span>
@@ -21,9 +21,7 @@ export function Hero() {
           </span>
           {/* on phones the location lives in the menu */}
           <span className="hidden md:inline">{site.workMode}</span>
-          <span title="Martins' local time (UTC+1)">
-            <LocalClock /> UTC+1
-          </span>
+          <ClockBadge />
         </div>
 
         <div className="grid flex-1 grid-cols-1 gap-6 py-6 lg:min-h-0 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)] lg:gap-8 lg:py-[min(1.5rem,2.5svh)]">
