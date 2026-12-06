@@ -129,7 +129,7 @@ export const work: Role[] = [
 ]
 
 export type Project = {
-  slug: 'connectrank' | 'agent-permit' | 'task-visualizer'
+  slug: 'kryptwarden' | 'connectrank'
   name: string
   status: string
   oneLiner: string
@@ -140,6 +140,20 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    slug: 'kryptwarden',
+    name: 'KryptWarden',
+    status: 'Live on Stellar Testnet',
+    oneLiner: 'Spend controls for AI agents that pay their own way on Stellar.',
+    detail:
+      'Every agent gets a Soroban smart wallet funded with USDC, and the owner\'s rules are enforced on-chain: daily budgets, seller allowlists and expiry. Small payments settle instantly; larger ones become holds that wait for the owner\'s signature and fail closed on timeout.',
+    facts: ['On-chain kill switch; owner withdrawals keep working', 'Zero-XLM agents, fees sponsored by a relayer', 'Drop-in x402 payments via kw.fetch in the TypeScript SDK'],
+    stack: ['Soroban', 'Stellar', 'Circle USDC', 'x402', 'TypeScript SDK', 'PostgreSQL'],
+    links: [
+      { label: 'Open app', href: 'https://www.kryptwarden.xyz/dashboard' },
+      { label: 'Docs', href: 'https://developers.kryptwarden.xyz' },
+    ],
+  },
   {
     slug: 'connectrank',
     name: 'ConnectRank',
@@ -153,28 +167,6 @@ export const projects: Project[] = [
       { label: 'Open app', href: 'https://connectrank.flowkeit.com' },
       { label: 'Source', href: 'https://github.com/martins-ngene/connectrank' },
     ],
-  },
-  {
-    slug: 'agent-permit',
-    name: 'Agent Permit',
-    status: 'In development',
-    oneLiner: 'Out-of-band approval for AI coding agents before they run something destructive.',
-    detail:
-      'A Go daemon intercepts risky tool calls from agents like Claude Code and Cursor, checks whether you are physically at your workstation, and routes the approval to your phone when you are away. Any socket error or timeout fails closed.',
-    facts: ['Fails closed on every error path', 'Presence from OS idle sensors', 'Secrets scrubbed before leaving the machine'],
-    stack: ['Go', 'Unix sockets', 'TypeScript', 'React Native', 'pnpm monorepo'],
-    links: [],
-  },
-  {
-    slug: 'task-visualizer',
-    name: 'Task Visualizer',
-    status: 'FlowKeit product',
-    oneLiner: 'Turns a written problem into an interactive decision graph.',
-    detail:
-      'Describe a problem in plain language and Claude breaks it into a navigable graph of decisions and next steps. Serverless backend, paid plans through Paystack.',
-    facts: ['Claude API structured output', 'Serverless on Lambda + DynamoDB', 'Edge-hosted frontend'],
-    stack: ['Next.js', 'NestJS', 'AWS Lambda', 'DynamoDB', 'Clerk', 'Claude API'],
-    links: [{ label: 'FlowKeit', href: 'https://flowkeit.com' }],
   },
 ]
 

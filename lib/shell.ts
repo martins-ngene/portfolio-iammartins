@@ -583,7 +583,7 @@ export function createShell(io: ShellIO) {
           'martins    342  0.3  0.4 redis-server *:6379',
           'martins    407  0.6  0.7 otel-collector --config=/etc/otel.yaml',
           'martins    512  1.1  0.6 connectrank-api --ttl=30m',
-          'martins    613  0.2  0.3 agent-permitd --fail-closed',
+          'martins    613  0.4  0.5 kryptwarden-relayer --network=testnet',
           'guest      999  0.1  0.1 bash',
         ].forEach((l, i) => o(l, i === 0 ? 'dim' : 'out'))
         return { out, code: 0 }
@@ -726,6 +726,7 @@ export function createShell(io: ShellIO) {
           ['mail', `mailto:${site.email}`],
           ['blog', site.blog],
           ['connectrank', 'https://connectrank.flowkeit.com'],
+          ['kryptwarden', 'https://www.kryptwarden.xyz'],
           ['flowkeit', 'https://flowkeit.com'],
         ])
         const href = map[what]

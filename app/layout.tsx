@@ -102,7 +102,7 @@ export const viewport: Viewport = {
   viewportFit: 'cover',
 }
 
-const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}if(sessionStorage.getItem('booted')){d.classList.add('booted')}}catch(e){}})()`
+const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}}catch(e){}})()`
 
 const jsonLd = {
   '@context': 'https://schema.org',

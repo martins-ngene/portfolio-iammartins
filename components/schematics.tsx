@@ -55,50 +55,24 @@ export function Schematic({ slug }: { slug: string }) {
       </Frame>
     )
   }
-  if (slug === 'agent-permit') {
-    return (
-      <Frame title="Agent Permit decision flow: an agent tool call hits a hook, the daemon checks presence, and either allows locally or relays to the developer's phone. Errors deny.">
-        <Box x={14} y={24} w={110} label="agent" sub="tool call" />
-        <Box x={170} y={24} w={110} label="hook" sub="fail closed" />
-        <Box x={326} y={24} w={140} label="daemon" sub="presence check" solid />
-        <Wire d="M124,48 H170" />
-        <Wire d="M280,48 H326" />
-        <path data-draw d="M396,104 l34,30 l-34,30 l-34,-30 z" fill="none" stroke="#000" strokeWidth={1.3} />
-        <text x={377} y={138} fontSize="10.5">desk?</text>
-        <Wire d="M396,72 V104" />
-        <Box x={170} y={112} w={130} label="allow locally" sub="DESK_ACTIVE" />
-        <Wire d="M362,134 H300" />
-        <Box x={326} y={206} w={140} label="relay to phone" sub="AWAY, LOCKED" />
-        <Wire d="M396,164 V206" />
-        <Box x={14} y={206} w={160} label="DENY" sub="error, EOF, timeout" solid />
-        <Wire d="M225,72 V180 H94 V206" dashed />
-        <Flow d="M124,48 H170 M280,48 H326 M396,72 V104 M396,164 V206" />
-      </Frame>
-    )
-  }
+  // kryptwarden
   return (
-    <Frame title="Task Visualizer flow: a written problem goes to Claude and comes back as a graph of decisions and next steps.">
-      <Box x={14} y={112} w={118} label="problem" sub="plain text" />
-      <path data-draw d="M200,108 l26,15 v30 l-26,15 l-26,-15 v-30 z" fill="#000" stroke="#000" />
-      <text x={185} y={142} fontSize="11" fill={ACCENT}>claude</text>
-      <Wire d="M132,136 H174" />
-      <Wire d="M226,138 H287" />
-      <path data-draw d="M296,138 L352,74 M296,138 L352,138 M296,138 L352,202 M352,74 L420,44 M352,74 L420,96 M352,202 L420,184 M352,202 L420,236" fill="none" stroke="#000" strokeWidth={1.3} />
-      {[
-        [296, 138, 1],
-        [352, 74, 0],
-        [352, 138, 0],
-        [352, 202, 0],
-        [420, 44, 0],
-        [420, 96, 0],
-        [420, 184, 0],
-        [420, 236, 0],
-      ].map(([x, y, root], i) => (
-        <circle key={i} cx={x} cy={y} r={root ? 9 : 6} fill={root ? '#000' : ACCENT} stroke="#000" strokeWidth={1.3} />
-      ))}
-      <text x={432} y={48} fontSize="10.5">do</text>
-      <text x={432} y={240} fontSize="10.5">defer</text>
-      <Flow d="M132,136 H174 M226,138 H287 M296,138 L352,74 L420,44" />
+    <Frame title="KryptWarden payment flow: an AI agent pays through kw.fetch, its Soroban smart wallet checks the owner's policy, small payments settle in USDC to the seller, larger ones become holds awaiting the owner's signature, and a kill switch can pause every agent.">
+      <Box x={14} y={24} w={110} label="AI agent" sub="kw.fetch()" />
+      <Box x={170} y={24} w={120} label="402 challenge" sub="x402 seller" />
+      <Wire d="M124,48 H170" />
+      <Box x={150} y={108} w={180} h={62} label="Soroban wallet" sub="budget, allowlist, expiry" solid />
+      <Wire d="M230,72 V108" />
+      <path data-draw d="M240,196 l26,22 l-26,22 l-26,-22 z" fill="none" stroke="#000" strokeWidth={1.3} />
+      <text x={224} y={222} fontSize="10">small?</text>
+      <Wire d="M240,170 V196" />
+      <Box x={14} y={194} w={150} label="settle USDC" sub="instant" />
+      <Wire d="M214,218 H164" />
+      <Box x={316} y={194} w={150} label="hold" sub="owner signs or fails" />
+      <Wire d="M266,218 H316" />
+      <Box x={356} y={108} w={110} label="kill switch" sub="pause all" />
+      <Wire d="M356,139 H330" dashed />
+      <Flow d="M124,48 H170 M230,72 V108 M240,170 V196 M214,218 H164" />
     </Frame>
   )
 }

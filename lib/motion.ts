@@ -69,25 +69,21 @@ export function initMotion() {
 function intro() {
   const html = document.documentElement
   const boot = $('[data-boot]')
-  const booted = html.classList.contains('booted')
   const tl = gsap.timeline({ defaults: { ease: 'primary' } })
 
-  if (boot && !booted) {
+  if (boot) {
     // the CSS safety timer would hide it at 3.2s; GSAP owns it now
     boot.style.animation = 'none'
     const count = $('[data-boot-count]', boot)
     const n = { v: 0 }
     tl.to(n, {
       v: 100,
-      duration: 0.85,
-      ease: 'power2.inOut',
+      duration: 2.0,
+      ease: 'none', // keeps pace with the boot log lines
       onUpdate: () => count && (count.textContent = String(Math.round(n.v)).padStart(3, '0')),
     })
-      .to(boot, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.9 }, '+=0.1')
+      .to(boot, { clipPath: 'inset(0% 0% 100% 0%)', duration: 0.7 }, '+=0.05')
       .set(boot, { display: 'none' })
-    try {
-      sessionStorage.setItem('booted', '1')
-    } catch {}
   }
 
   const hero = $('[data-hero]')
@@ -106,7 +102,7 @@ function intro() {
 
   const copySplit = copy ? SplitText.create(copy, { type: 'lines', mask: 'lines', aria: 'none', charsClass: 'ch', wordsClass: 'wd' }) : null
 
-  const at = boot && !booted ? '-=0.55' : 0.1
+  const at = boot ? '-=0.45' : 0.1
   tl.from(chars, { yPercent: 110, duration: 1.25, stagger: { amount: 0.35 } }, at)
     .from(box, { scale: 0, rotate: -90, duration: 1.1 }, '<0.15')
     .from(globe, { clipPath: 'inset(0% 0% 0% 100%)', duration: 1.3 }, '<')
