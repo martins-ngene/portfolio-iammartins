@@ -84,25 +84,25 @@ export function Terminal() {
 
   return (
     <div
-      className="flex h-[22rem] flex-col overflow-hidden rounded-[var(--shape-lg)] border border-hair bg-cyanotype-deep font-mono text-[0.8125rem] shadow-[0_0_0_6px_color-mix(in_oklab,var(--drafting)_45%,transparent)]"
+      className="flex h-[22rem] flex-col overflow-hidden rounded-[var(--shape-lg)] border border-white/12 bg-black font-mono text-[0.8125rem] text-white"
       onClick={() => input.current?.focus({ preventScroll: true })}
     >
-      <div className="flex items-center gap-2 border-b border-hair px-4 py-3 text-chalk-dim" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full border border-line/60" />
-        <span className="h-2.5 w-2.5 rounded-full border border-line/60" />
-        <span className="h-2.5 w-2.5 rounded-full bg-signal" />
+      <div className="flex items-center gap-2 border-b border-white/12 px-4 py-3 text-white/60" aria-hidden="true">
+        <span className="h-2.5 w-2.5 rounded-full border border-white/40" />
+        <span className="h-2.5 w-2.5 rounded-full border border-white/40" />
+        <span className="h-2.5 w-2.5 rounded-full bg-accent" />
         <span className="ml-3">ssh guest@iammartins.com</span>
       </div>
       <div ref={scroller} className="flex-1 overflow-y-auto px-4 py-4 leading-relaxed" role="log" aria-live="polite">
         {lines.map((l, i) =>
           l.kind === 'in' ? (
-            <p key={i} className="text-chalk">
-              <span className="text-signal">{PROMPT}</span> {l.text}
+            <p key={i} className="text-white">
+              <span className="text-accent">{PROMPT}</span> {l.text}
             </p>
           ) : (
-            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'err' ? 'text-fault' : 'text-chalk-dim'}`}>
+            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'err' ? 'text-[#ff7d6e]' : 'text-white/60'}`}>
               {l.href ? (
-                <a href={l.href} className="link-u text-signal" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+                <a href={l.href} className="underline underline-offset-4 text-accent" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
                   {l.text}
                 </a>
               ) : (
@@ -112,7 +112,7 @@ export function Terminal() {
           ),
         )}
         <form onSubmit={submit} className="flex items-center gap-2">
-          <label htmlFor="term-in" className="shrink-0 text-signal">
+          <label htmlFor="term-in" className="shrink-0 text-accent">
             {PROMPT}
             <span className="sr-only"> Terminal command</span>
           </label>
@@ -127,7 +127,7 @@ export function Terminal() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
-            className="min-w-0 flex-1 bg-transparent text-[16px] text-chalk caret-signal outline-none sm:text-[0.8125rem]"
+            className="min-w-0 flex-1 bg-transparent text-[16px] text-white caret-[#ff4f00] outline-none sm:text-[0.8125rem]"
           />
         </form>
       </div>

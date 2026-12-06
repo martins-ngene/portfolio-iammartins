@@ -1,78 +1,71 @@
 import { projects } from '@/lib/content'
-import { SectionHead } from './section-head'
-import { Schematic, SchematicDefs } from './schematics'
+import { SectionTitle } from './section-title'
+import { Schematic } from './schematics'
 
 export function Projects() {
   return (
-    <section id="projects" aria-labelledby="projects-title" className="relative bg-cyanotype-deep py-[clamp(5rem,12vw,10rem)]">
-      <SchematicDefs />
+    <section id="projects" aria-labelledby="projects-title" className="relative bg-bg py-[clamp(5rem,11vw,10rem)]">
       <div className="wrap">
-        <SectionHead
+        <SectionTitle
           id="projects-title"
           command="ls ~/projects --sort=time"
           title="Things I've built"
-          lede="Side projects and products where I owned the architecture end to end."
+          lede="Products and side projects where I owned the architecture end to end."
         />
 
-        <div className="mt-14 flex flex-col gap-6 md:mt-20 md:gap-8">
-          {projects.map((p) => (
+        {/* stacked cards: each one pins and the previous one recedes beneath it */}
+        <div className="mt-[clamp(3rem,7vw,6rem)] flex flex-col gap-[6vh]">
+          {projects.map((p, i) => (
             <article
               key={p.slug}
+              data-card
               aria-labelledby={`p-${p.slug}`}
-              className="proj group grid overflow-hidden rounded-[var(--shape-xl)] border border-hair bg-drafting/40 transition-colors duration-300 hover:border-hair-strong lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]"
+              className="proj relative grid origin-top lg:sticky overflow-hidden rounded-[var(--shape-xl)] border border-line bg-surface lg:min-h-[78vh] lg:grid-cols-2"
+              style={{ top: `calc(var(--header-h) + ${i * 14}px)` }}
             >
-              <div className="flex flex-col p-6 sm:p-8 lg:p-12">
-                <p className="mb-5 inline-flex items-center gap-2 self-start rounded-full border border-hair px-3 py-1 font-mono text-[0.75rem] text-chalk-dim">
-                  <span
-                    aria-hidden="true"
-                    className={`h-1.5 w-1.5 rounded-full ${p.status.startsWith('Live') ? 'bg-signal' : 'bg-line'}`}
-                  />
-                  {p.status}
-                </p>
-                <h3 id={`p-${p.slug}`} className="display text-[clamp(2.5rem,5vw,4rem)] text-chalk">
+              <span data-card-shade aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
+              <div className="flex flex-col p-6 sm:p-10 lg:p-12">
+                <div className="flex items-center justify-between gap-4">
+                  <span className="label text-muted">0{i + 1} / 0{projects.length}</span>
+                  <span className="label inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-muted">
+                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${p.status.startsWith('Live') ? 'bg-accent' : 'bg-faint'}`} />
+                    {p.status}
+                  </span>
+                </div>
+                <h3 id={`p-${p.slug}`} className="display mt-8 text-[clamp(3.2rem,7vw,7.5rem)]">
                   {p.name}
                 </h3>
-                <p className="mt-4 max-w-[40ch] text-[1.1875rem] leading-snug text-chalk">{p.oneLiner}</p>
-                <p className="mt-4 max-w-[60ch] text-chalk-dim">{p.detail}</p>
-
-                <ul className="mt-6 space-y-2 font-mono text-[0.8125rem] text-chalk">
+                <p className="title mt-4 max-w-[26ch] text-[clamp(1.35rem,2vw,1.9rem)]">{p.oneLiner}</p>
+                <p className="mt-4 max-w-[58ch] text-muted">{p.detail}</p>
+                <ul className="label mt-6 space-y-1.5 text-[0.8125rem]">
                   {p.facts.map((f) => (
                     <li key={f} className="flex gap-3">
-                      <span aria-hidden="true" className="text-signal">
-                        &gt;
-                      </span>
+                      <span aria-hidden="true" className="text-accent-ink">&gt;</span>
                       {f}
                     </li>
                   ))}
                 </ul>
-
-                <ul className="mt-6 flex flex-wrap gap-2" aria-label={`${p.name} stack`}>
-                  {p.stack.map((s) => (
-                    <li key={s} className="chip">
-                      {s}
-                    </li>
-                  ))}
-                </ul>
-
-                {p.links.length > 0 && (
-                  <div className="mt-auto flex flex-wrap gap-3 pt-8">
-                    {p.links.map((l, i) => (
-                      <a
-                        key={l.href}
-                        href={l.href}
-                        target="_blank"
-                        rel="noopener"
-                        className={`btn ${i === 0 ? 'btn-filled' : 'btn-outlined'}`}
-                      >
-                        {l.label}
-                        <span className="sr-only"> for {p.name} (opens in a new tab)</span>
-                      </a>
+                <div className="mt-auto flex flex-wrap items-end justify-between gap-4 pt-8">
+                  <ul className="flex flex-wrap gap-1.5" aria-label={`${p.name} stack`}>
+                    {p.stack.map((s) => (
+                      <li key={s} className="chip">
+                        {s}
+                      </li>
                     ))}
-                  </div>
-                )}
+                  </ul>
+                  {p.links.length > 0 && (
+                    <div className="flex flex-wrap gap-2">
+                      {p.links.map((l, k) => (
+                        <a key={l.href} href={l.href} target="_blank" rel="noopener" className={`btn ${k === 0 ? 'btn-ink' : 'btn-line'}`}>
+                          {l.label}
+                          <span className="sr-only"> for {p.name} (opens in a new tab)</span>
+                        </a>
+                      ))}
+                    </div>
+                  )}
+                </div>
               </div>
-
-              <div className="grid-paper-fine relative flex items-center border-t border-hair p-4 sm:p-8 lg:border-t-0 lg:border-l">
+              <div className="flex items-center bg-accent bg-[radial-gradient(rgb(0_0_0/0.16)_1px,transparent_1.2px)] [background-size:22px_22px] p-5 text-black sm:p-10">
                 <Schematic slug={p.slug} />
               </div>
             </article>

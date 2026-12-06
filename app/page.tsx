@@ -1,35 +1,38 @@
 import { SiteHeader } from '@/components/site-header'
+import { Preloader } from '@/components/preloader'
 import { Hero } from '@/components/hero'
+import { About } from '@/components/about'
+import { Pipeline } from '@/components/pipeline'
+import { Stack } from '@/components/stack'
 import { Work } from '@/components/work'
 import { Projects } from '@/components/projects'
-import { Stack } from '@/components/stack'
 import { Principles } from '@/components/principles'
-import { SectionHead } from '@/components/section-head'
+import { SectionTitle } from '@/components/section-title'
 import { Contact } from '@/components/contact'
 import { Footer } from '@/components/footer'
+import { MotionRoot } from '@/components/motion-root'
 
 export default function Page() {
   return (
     <>
+      <Preloader />
       <SiteHeader />
       <main id="main">
         <Hero />
+        <About />
         <Work />
-        <Projects />
+        <Pipeline />
         <Stack />
-        <section
-          id="principles"
-          aria-labelledby="principles-title"
-          className="bg-cyanotype-deep py-[clamp(5rem,12vw,10rem)]"
-        >
+        <Projects />
+        <section id="principles" aria-labelledby="principles-title" className="bg-bg py-[clamp(5rem,11vw,10rem)]">
           <div className="wrap">
-            <SectionHead
+            <SectionTitle
               id="principles-title"
               command="man principles"
               title="How I make calls"
               lede="Five rules I keep coming back to, each with the code that taught it to me."
             />
-            <div className="mt-14 md:mt-20">
+            <div className="mt-[clamp(3rem,6vw,5rem)]">
               <Principles />
             </div>
           </div>
@@ -37,6 +40,7 @@ export default function Page() {
         <Contact />
       </main>
       <Footer />
+      <MotionRoot />
     </>
   )
 }

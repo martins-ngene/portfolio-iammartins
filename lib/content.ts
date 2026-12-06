@@ -24,10 +24,37 @@ export const socials = [
 ]
 
 export const proof = [
-  { value: '5+', label: 'years shipping production systems' },
-  { value: '25 h', label: 'of manual work removed weekly by one pipeline' },
-  { value: '<120 ms', label: 'search across 5,000+ profiles in ConnectRank' },
+  { value: 5, suffix: '+', label: 'Years shipping production systems' },
+  { value: 25, suffix: 'h', label: 'Manual work removed every week by one pipeline' },
+  { value: 120, prefix: '<', suffix: 'ms', label: 'Search over 5,000+ profiles in ConnectRank' },
+  { value: 4, suffix: '', label: 'Companies across three continents' },
 ]
+
+// Hero globe: where the work has run. Latency labels are illustrative.
+export const regions = [
+  { id: 'lagos-1', lat: 6.5, lon: 3.4, origin: true },
+  { id: 'eu-central-1', lat: 50.1, lon: 8.7 },
+  { id: 'eu-west-2', lat: 51.5, lon: -0.1 },
+  { id: 'us-east-1', lat: 38.9, lon: -77.4 },
+  { id: 'ca-central-1', lat: 43.7, lon: -79.4 },
+  { id: 'ap-southeast-2', lat: -33.9, lon: 151.2 },
+  { id: 'ap-south-1', lat: 19.1, lon: 72.9 },
+]
+
+export const marquee = ['TypeScript', 'Go', 'Python', 'NestJS', 'GraphQL', 'Hasura', 'PostgreSQL', 'Redis', 'Kubernetes', 'AWS', 'Cloudflare', 'OpenTelemetry', 'Claude API', 'n8n', 'Next.js']
+
+// The invoice pipeline at Ventura, told as a pinned, scroll-driven diagram.
+export const pipeline = {
+  title: 'One pipeline, 25 hours a week back',
+  intro:
+    'Finance was matching supplier invoices to bookings by hand. I modelled the rules precisely enough that a pipeline could do it end to end, and only the real exceptions reach a person.',
+  steps: [
+    { k: 'Ingest', body: 'Invoices arrive by webhook from mail and supplier portals, deduplicated by an idempotency key.' },
+    { k: 'Validate', body: 'An LLM extracts line items into a typed schema; early-return rules reject anything malformed, loudly.' },
+    { k: 'Match', body: 'Postgres matches each invoice to bookings on currency, departure and totals, with constraints in the schema, not in hope.' },
+    { k: 'Route', body: 'Matches post automatically. Exceptions go to the ops queue with the reason attached, so people decide, not dig.' },
+  ],
+}
 
 export type Role = {
   hash: string

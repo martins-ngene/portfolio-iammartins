@@ -4,48 +4,43 @@ import { CopyEmail } from './copy-email'
 
 export function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="grid-paper relative py-[clamp(5rem,12vw,10rem)]">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(90%_70%_at_20%_40%,var(--cyanotype)_35%,transparent_80%)]"
-      />
-      <div className="wrap relative grid gap-14 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-end lg:gap-20">
-        <div>
-          <h2 id="contact-title" className="display text-[clamp(3rem,8.5vw,7.5rem)] text-chalk">
-            Tell me what keeps paging you.
-          </h2>
-          <p className="mt-8 max-w-[46ch] text-[1.125rem] text-chalk-dim">
-            A flaky pipeline, a process that eats someone&rsquo;s week, a system you want to stop babysitting. I&rsquo;m{' '}
-            {site.availability.toLowerCase()}.
-          </p>
+    <section id="contact" data-contact aria-labelledby="contact-title" className="relative overflow-hidden bg-accent text-black">
+      <div className="wrap py-[clamp(5rem,10vw,9rem)]">
+        <p className="label mb-6 text-black" aria-hidden="true">
+          $ ssh martins@iammartins.com
+        </p>
+        <h2 id="contact-title" data-split-scrub className="display text-[clamp(4.5rem,17vw,19rem)]">
+          Let&rsquo;s talk.
+        </h2>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${site.email}`} className="btn btn-filled">
-              Email {site.email}
-            </a>
-            <CopyEmail email={site.email} />
+        <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="lg:col-span-6">
+            <p className="title max-w-[24ch] text-[clamp(1.6rem,2.6vw,2.4rem)]">
+              Tell me what keeps paging you. A flaky pipeline, a process that eats someone&rsquo;s week, a system you want to stop babysitting.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${site.email}`} className="btn btn-black">
+                {site.email}
+              </a>
+              <CopyEmail email={site.email} />
+            </div>
+            <ul className="mt-12 border-t border-black/25">
+              {socials.map((s) => (
+                <li key={s.label} className="border-b border-black/25">
+                  <a href={s.href} target="_blank" rel="me noopener" className="group flex min-h-14 items-center justify-between gap-4 py-3">
+                    <span className="title text-[1.5rem] transition-transform duration-300 [transition-timing-function:var(--ease-emphasized)] group-hover:translate-x-2">
+                      {s.label}
+                    </span>
+                    <span className="label text-[0.8125rem] text-black">{s.handle}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <ul className="mt-12 grid grid-cols-1 border-t border-hair sm:grid-cols-2">
-            {socials.map((s) => (
-              <li key={s.label} className="border-b border-hair sm:odd:border-r sm:odd:pr-6 sm:even:pl-6">
-                <a
-                  href={s.href}
-                  target="_blank"
-                  rel="me noopener"
-                  className="group flex min-h-14 items-center justify-between gap-4 py-3"
-                >
-                  <span className="text-chalk">{s.label}</span>
-                  <span className="link-u truncate font-mono text-[0.8125rem] text-chalk-dim group-hover:text-signal">
-                    {s.handle}
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
+          <div className="lg:col-span-6 lg:self-end">
+            <Terminal />
+          </div>
         </div>
-
-        <Terminal />
       </div>
     </section>
   )

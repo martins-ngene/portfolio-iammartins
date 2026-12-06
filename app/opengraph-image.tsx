@@ -19,30 +19,30 @@ export default function OgImage() {
           height: '100%',
           display: 'flex',
           position: 'relative',
-          background: '#0f2a44',
+          background: '#ffffff',
           backgroundImage:
-            'linear-gradient(rgba(127,166,207,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(127,166,207,0.16) 1px, transparent 1px)',
+            'linear-gradient(rgba(0,0,0,0.06) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.06) 1px, transparent 1px)',
           backgroundSize: '48px 48px',
-          color: '#e6edf5',
+          color: '#0a0a0a',
           fontFamily: 'sans-serif',
         }}
       >
         <svg width="1200" height="630" style={{ position: 'absolute', inset: 0 }}>
           {links.map(([a, b], i) => (
-            <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="#7fa6cf" strokeOpacity="0.5" strokeDasharray="4 6" />
+            <line key={i} x1={nodes[a][0]} y1={nodes[a][1]} x2={nodes[b][0]} y2={nodes[b][1]} stroke="#0a0a0a" strokeOpacity="0.5" strokeDasharray="4 6" />
           ))}
           {nodes.map(([x, y], i) => (
-            <rect key={i} x={x - 10} y={y - 10} width="20" height="20" fill="#0f2a44" stroke="#7fa6cf" />
+            <rect key={i} x={x - 10} y={y - 10} width="20" height="20" fill="#ff4f00" stroke="#0a0a0a" />
           ))}
-          <circle cx="965" cy="130" r="6" fill="#f5c04a" />
-          <circle cx="995" cy="365" r="6" fill="#f5c04a" />
+          <circle cx="965" cy="130" r="6" fill="#0a0a0a" />
+          <circle cx="995" cy="365" r="6" fill="#0a0a0a" />
         </svg>
         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', padding: '64px 72px', width: '100%' }}>
-          <div style={{ display: 'flex', fontSize: 26, color: '#f5c04a', marginBottom: 24 }}>~/martins-ngene</div>
-          <div style={{ display: 'flex', fontSize: 92, fontWeight: 700, lineHeight: 0.95, letterSpacing: -2, maxWidth: 760 }}>
-            Systems that keep running when nobody is watching.
+          <div style={{ display: 'flex', fontSize: 26, color: '#ff4f00', marginBottom: 24 }}>~/martins-ngene</div>
+          <div style={{ display: 'flex', fontSize: 96, fontWeight: 900, lineHeight: 0.95, letterSpacing: -2, maxWidth: 760 }}>
+            SYSTEMS THAT RUN WITHOUT ME.
           </div>
-          <div style={{ display: 'flex', fontSize: 30, color: '#a9bed4', marginTop: 32 }}>
+          <div style={{ display: 'flex', fontSize: 30, color: '#5e5e5e', marginTop: 32 }}>
             {site.name}, {site.role}
           </div>
         </div>

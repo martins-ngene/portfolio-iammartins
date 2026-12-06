@@ -4,16 +4,16 @@ import { Analytics } from '@vercel/analytics/next'
 import { site, socials } from '@/lib/content'
 import './globals.css'
 
-// Self-hosted IBM Plex (OFL). One variable file covers body (wdth 100)
-// and condensed display (wdth 75), so the whole UI costs a single font request.
-const plex = localFont({
-  src: './fonts/plex-sans-var.woff2',
-  weight: '100 700',
+// Self-hosted Archivo variable (wght 100-900, wdth 62-125): one file covers
+// the extra-condensed black display type and the regular body text.
+const archivo = localFont({
+  src: './fonts/archivo-var.woff2',
+  weight: '100 900',
   style: 'normal',
   display: 'swap',
-  variable: '--font-plex',
-  declarations: [{ prop: 'font-stretch', value: '75% 100%' }],
-  fallback: ['ui-sans-serif', 'system-ui', 'Segoe UI', 'Roboto', 'sans-serif'],
+  variable: '--font-archivo',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  fallback: ['Arial Narrow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 })
 
 const plexMono = localFont({
@@ -22,7 +22,6 @@ const plexMono = localFont({
     { path: './fonts/plex-mono-500.woff2', weight: '500', style: 'normal' },
   ],
   display: 'swap',
-  preload: false,
   variable: '--font-plex-mono',
   fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
 })
@@ -92,12 +91,17 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#0f2a44',
-  colorScheme: 'dark',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
+  colorScheme: 'light dark',
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
 }
+
+const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}if(sessionStorage.getItem('booted')){d.classList.add('booted')}}catch(e){}})()`
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -158,7 +162,11 @@ const jsonLd = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${plex.variable} ${plexMono.variable}`}>
+    <html lang="en" data-theme="light" className={`${archivo.variable} ${plexMono.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Runs before paint: theme (saved or system) and motion gating, so nothing flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+      </head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content

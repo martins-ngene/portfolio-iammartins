@@ -1,65 +1,78 @@
 import { layers } from '@/lib/content'
-import { SectionHead } from './section-head'
 
+/* Always black. Desktop: pinned; a packet drops through L7..L1 as you scroll,
+   gaining a header at each layer (encapsulation) while that layer lights up. */
 export function Stack() {
   const total = layers.length
   return (
-    <section id="stack" aria-labelledby="stack-title" className="relative py-[clamp(5rem,12vw,10rem)]">
-      <div className="wrap">
-        <SectionHead
-          id="stack-title"
-          command="cat /proc/stack"
-          title="The stack, top to bottom"
-          lede="Like a packet on its way to the wire, every request picks up a layer of responsibility. These are the layers I work in. Open one for detail."
-        />
+    <section id="stack" data-stack aria-labelledby="stack-title" className="relative bg-black text-white">
+      <div data-stack-pin className="wrap flex min-h-[100svh] flex-col justify-center py-[clamp(4rem,8vw,6rem)] lg:py-12">
+        <div className="mb-8 flex flex-wrap items-end justify-between gap-4 lg:mb-10">
+          <div>
+            <p className="label mb-3 text-white/55" aria-hidden="true">
+              <span className="text-accent">$</span> cat /proc/stack
+            </p>
+            <h2 id="stack-title" className="title text-[clamp(1.6rem,2.4vw,2.25rem)]">
+              The stack, top to bottom. Every request picks up a layer on its way to the wire.
+            </h2>
+          </div>
+          {/* encapsulation readout */}
+          <div className="hidden items-center gap-[3px] lg:flex" aria-hidden="true">
+            <span className="label mr-3 text-white/55">frame</span>
+            {layers.map((_, i) => (
+              <span key={i} data-stack-hdr className="h-6 w-4 rounded-[3px] border border-white/25 transition-colors duration-200" />
+            ))}
+            <span className="h-6 w-12 rounded-[3px] bg-accent" />
+          </div>
+        </div>
 
-        <div className="mt-14 md:mt-20 md:grid md:grid-cols-[12rem_1fr]">
-          <p className="hidden pr-8 text-right font-mono text-[0.8125rem] text-chalk-dim md:block" aria-hidden="true">
-            request enters
-            <br />
-            <span className="text-signal">&darr;</span>
-          </p>
-
-          <ul className="border-t border-hair md:pl-12">
+        <div className="grid gap-10 lg:grid-cols-12">
+          <ol className="relative lg:col-span-7">
+            <span data-stack-packet aria-hidden="true" className="absolute top-0 -left-1 hidden h-4 w-4 bg-accent lg:block" />
             {layers.map((l, i) => (
-              <li key={l.name} className="border-b border-hair">
-                <details className="layer group">
-                  <summary className="grid min-h-[4.5rem] grid-cols-[2.75rem_1fr_auto] items-center gap-x-3 py-4 transition-colors duration-150 hover:bg-drafting/30 sm:grid-cols-[3.5rem_1fr_auto_auto] sm:gap-x-6">
-                    <span className="font-mono text-[0.8125rem] text-signal">L{total - i}</span>
-                    <span className="min-w-0">
-                      <span className="headline block text-[clamp(1.5rem,3vw,2.25rem)] text-chalk">{l.name}</span>
-                      <span className="block text-[0.9375rem] text-chalk-dim">{l.role}</span>
-                    </span>
-                    {/* encapsulation: each lower layer wraps the one above in another header */}
-                    <span aria-hidden="true" className="hidden items-center gap-[3px] sm:flex">
-                      {Array.from({ length: i }).map((_, k) => (
-                        <span key={k} className="h-5 w-3 rounded-[3px] border border-line/60" />
-                      ))}
-                      <span className="h-5 w-10 rounded-[3px] bg-signal/80" />
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className="layer-caret grid h-10 w-10 place-items-center rounded-full border border-hair text-chalk-dim"
-                    >
-                      <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5">
-                        <path d="M7 1v12M1 7h12" />
-                      </svg>
-                    </span>
-                  </summary>
-                  <div className="grid gap-5 pb-8 pl-[3.5rem] sm:pl-[5rem]">
-                    <p className="max-w-[62ch] text-chalk-dim">{l.body}</p>
-                    <ul className="flex flex-wrap gap-2" aria-label={`${l.name} tools`}>
-                      {l.tools.map((t) => (
-                        <li key={t} className="chip !text-chalk">
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </details>
+              <li key={l.name} data-stack-row className="group lg:pl-8">
+                <div className="flex items-baseline gap-4 border-b border-white/10 py-1 lg:border-0">
+                  <span className="label w-8 shrink-0 text-accent">L{total - i}</span>
+                  <span className="display text-[clamp(2.2rem,5.2vw,5.6rem)] whitespace-nowrap text-white/40 transition-colors duration-300 group-[.is-active]:text-white">
+                    {l.name}
+                  </span>
+                </div>
+                {/* mobile detail */}
+                <div className="pb-6 pl-12 lg:hidden">
+                  <p className="text-white/65">{l.body}</p>
+                  <ul className="mt-3 flex flex-wrap gap-1.5">
+                    {l.tools.map((t) => (
+                      <li key={t} className="chip !border-white/20 !text-white/80">
+                        {t}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
               </li>
             ))}
-          </ul>
+          </ol>
+
+          <div className="relative hidden lg:col-span-5 lg:block">
+            {layers.map((l, i) => (
+              <div
+                key={l.name}
+                data-stack-detail
+                className="absolute inset-x-0 top-1/2 -translate-y-1/2 opacity-0 transition-[opacity,transform] duration-500 [transition-timing-function:var(--ease-emphasized)] [&.is-active]:opacity-100"
+              >
+                <p className="label text-accent">
+                  L{total - i} / {l.role}
+                </p>
+                <p className="title mt-4 text-[clamp(1.6rem,2.3vw,2.2rem)]">{l.body}</p>
+                <ul className="mt-6 flex flex-wrap gap-2">
+                  {l.tools.map((t) => (
+                    <li key={t} className="chip !border-white/20 !text-white/85">
+                      {t}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>

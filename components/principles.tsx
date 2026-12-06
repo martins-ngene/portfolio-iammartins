@@ -17,14 +17,14 @@ function highlight(line: string) {
   while ((m = re.exec(code))) {
     if (m.index > last) parts.push(code.slice(last, m.index))
     parts.push(
-      <span key={m.index} className={m[1] ? 'text-signal' : 'text-line'}>
+      <span key={m.index} className={m[1] ? 'text-accent' : 'text-[#ffa477]'}>
         {m[0]}
       </span>,
     )
     last = m.index + m[0].length
   }
   parts.push(code.slice(last))
-  if (comment) parts.push(<span key="c" className="text-chalk-dim/60 italic">{comment[0]}</span>)
+  if (comment) parts.push(<span key="c" className="text-white/40 italic">{comment[0]}</span>)
   return parts
 }
 
@@ -47,12 +47,12 @@ export function Principles() {
   }
 
   return (
-    <div className="overflow-hidden rounded-[var(--shape-xl)] border border-hair bg-cyanotype-deep">
+    <div className="overflow-hidden rounded-[var(--shape-xl)] border border-white/12 bg-black">
       <div
         role="tablist"
         aria-label="Engineering principles"
         onKeyDown={onKey}
-        className="flex overflow-x-auto border-b border-hair bg-drafting/40 [scrollbar-width:none]"
+        className="flex overflow-x-auto border-b border-white/12 bg-white/5 [scrollbar-width:none]"
       >
         {principles.map((pr, i) => (
           <button
@@ -66,14 +66,14 @@ export function Principles() {
             aria-controls={`${base}-panel-${i}`}
             tabIndex={i === active ? 0 : -1}
             onClick={() => setActive(i)}
-            className={`relative min-h-12 shrink-0 border-r border-hair px-5 font-mono text-[0.8125rem] transition-colors duration-150 ${
-              i === active ? 'bg-cyanotype-deep text-chalk' : 'text-chalk-dim hover:bg-drafting/60 hover:text-chalk'
+            className={`relative min-h-12 shrink-0 border-r border-white/12 px-5 font-mono text-[0.8125rem] transition-colors duration-150 ${
+              i === active ? 'bg-black text-white' : 'text-white/60 hover:bg-white/10 hover:text-white'
             }`}
           >
             {pr.file}
             <span
               aria-hidden="true"
-              className={`absolute inset-x-0 top-0 h-0.5 origin-left bg-signal transition-transform duration-300 [transition-timing-function:var(--ease-emphasized)] ${
+              className={`absolute inset-x-0 top-0 h-0.5 origin-left bg-accent transition-transform duration-300 [transition-timing-function:var(--ease-emphasized)] ${
                 i === active ? 'scale-x-100' : 'scale-x-0'
               }`}
             />
@@ -91,18 +91,18 @@ export function Principles() {
           tabIndex={0}
           className="grid lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]"
         >
-          <div className="boot-fade p-6 sm:p-10" style={{ animationDelay: '0ms' }}>
-            <h3 className="headline text-[clamp(1.75rem,3.5vw,2.75rem)] text-chalk">{pr.title}</h3>
-            <p className="mt-4 max-w-[48ch] text-[1.0625rem] text-chalk-dim">{pr.body}</p>
+          <div className="tab-in p-6 sm:p-10" style={{ animationDelay: '0ms' }}>
+            <h3 className="title text-[clamp(1.75rem,3.5vw,2.75rem)] text-white">{pr.title}</h3>
+            <p className="mt-4 max-w-[48ch] text-[1.0625rem] text-white/60">{pr.body}</p>
           </div>
           <pre
-            className="boot-fade overflow-x-auto border-t border-hair p-6 font-mono text-[0.8125rem] leading-[1.75] text-chalk sm:p-10 lg:border-t-0 lg:border-l"
+            className="tab-in overflow-x-auto border-t border-white/12 p-6 font-mono text-[0.8125rem] leading-[1.75] text-white sm:p-10 lg:border-t-0 lg:border-l"
             style={{ animationDelay: '60ms' }}
           >
             <code>
               {pr.code.split('\n').map((line, i) => (
                 <span key={i} className="block">
-                  <span aria-hidden="true" className="mr-5 inline-block w-5 text-right text-chalk-dim/40 select-none">
+                  <span aria-hidden="true" className="mr-5 inline-block w-5 text-right text-white/30 select-none">
                     {i + 1}
                   </span>
                   {highlight(line)}

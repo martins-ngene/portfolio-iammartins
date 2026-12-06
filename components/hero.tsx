@@ -1,66 +1,72 @@
-import { NetworkCanvas } from './network-canvas'
-import { site, proof } from '@/lib/content'
-
-const lines = ['Systems that', 'keep running', 'when nobody', 'is watching.']
+import { site } from '@/lib/content'
+import { Globe } from './globe'
+import { LocalClock } from './local-clock'
 
 export function Hero() {
   return (
     <section
       id="top"
+      data-hero
       aria-labelledby="hero-title"
-      className="grid-paper relative isolate flex min-h-[100svh] flex-col overflow-hidden pt-[var(--header-h)]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-bg pt-[var(--header-h)]"
     >
-      {/* vignette keeps the grid quiet behind the headline */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(120%_80%_at_0%_100%,var(--cyanotype)_30%,transparent_75%)]"
-      />
-      <div className="absolute inset-0 -z-[5] touch-pan-y">
-        <NetworkCanvas />
-      </div>
+      <div className="wrap flex flex-1 flex-col">
+        {/* status rail */}
+        <div data-hero-rail data-hide className="label order-[-2] flex lg:order-none items-center justify-between border-b border-line py-3 text-muted">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+            {site.availability}
+          </span>
+          <span className="hidden sm:inline">Nigeria, UTC+1</span>
+          <span>
+            Local <LocalClock />
+          </span>
+        </div>
 
-      <div className="wrap pointer-events-none relative mt-auto flex flex-col pt-[34svh] pb-6 md:pt-24 md:pb-10">
-        <p className="boot-fade pointer-events-auto mb-5 inline-flex items-center gap-3 self-start md:mb-6 rounded-full border border-hair bg-cyanotype/80 py-2 pr-4 pl-3 font-mono text-[0.8125rem] text-chalk-dim backdrop-blur-sm">
-          <span className="pulse-dot" aria-hidden="true" />
-          {site.availability}
-        </p>
+        <div className="grid flex-1 grid-cols-1 gap-6 py-6 lg:grid-cols-12 lg:gap-8">
+          <div className="order-2 flex flex-col justify-end gap-6 lg:order-1 lg:col-span-4 lg:pb-4">
+            <p data-hero-copy data-hide className="max-w-[38ch] text-[1.0625rem] leading-relaxed text-muted lg:text-[1.125rem]">
+              I&rsquo;m <strong className="font-semibold text-fg">Martins Ngene</strong>, a senior full stack engineer. I build
+              distributed backends, event-driven pipelines and AI automation in TypeScript, Go and Python, then make them
+              observable enough to leave alone.
+            </p>
+            <div data-hero-cta data-hide className="flex flex-wrap gap-3">
+              <a href={`mailto:${site.email}`} className="btn btn-ink">
+                Email me
+              </a>
+              <a href="#work" className="btn btn-line">
+                See the work
+              </a>
+            </div>
+          </div>
 
-        <h1 id="hero-title" className="display max-w-[12ch] text-[clamp(2.75rem,min(7.6vw,11.5svh),8.5rem)] text-chalk">
-          <span className="sr-only">Martins Ngene, senior full stack engineer. </span>
-          {lines.map((l, i) => (
-            <span key={l} className="boot-line">
-              <span style={{ ['--i' as string]: i }}>{l}</span>
-            </span>
-          ))}
-        </h1>
-
-        <div className="boot-fade pointer-events-auto mt-6 grid gap-6 md:mt-10 md:gap-8 md:grid-cols-[minmax(0,34rem)_auto] md:items-end md:justify-between">
-          <p className="max-w-[34rem] text-base leading-relaxed text-chalk-dim md:text-[1.125rem]">
-            I&rsquo;m <strong className="font-medium text-chalk">Martins Ngene</strong>, a senior full stack engineer. I build
-            distributed backends, event-driven pipelines and AI automation in TypeScript, Go and Python, then make them
-            observable enough to leave alone.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <a href={`mailto:${site.email}`} className="btn btn-filled">
-              Email me
-            </a>
-            <a href="#work" className="btn btn-outlined">
-              See my work
-            </a>
+          <div data-hero-globe data-hide className="relative order-1 aspect-square w-full lg:order-2 lg:col-span-8 lg:aspect-auto lg:min-h-[56vh]">
+            <Globe />
+            <p className="label pointer-events-none absolute right-0 bottom-0 hidden text-muted lg:block">Drag to rotate</p>
           </div>
         </div>
-      </div>
 
-      {/* status bar: proof points as telemetry */}
-      <div className="boot-fade relative border-t border-hair bg-cyanotype-deep/70 backdrop-blur-sm">
-        <ul className="wrap flex snap-x gap-x-10 gap-y-2 overflow-x-auto py-3 font-mono text-[0.8125rem] whitespace-nowrap text-chalk-dim [scrollbar-width:none] md:justify-between">
-          {proof.map((p) => (
-            <li key={p.label} className="flex snap-start items-baseline gap-2">
-              <strong className="font-medium text-signal">{p.value}</strong>
-              <span>{p.label}</span>
-            </li>
-          ))}
-        </ul>
+        <h1
+          id="hero-title"
+          data-hero-title
+          className="display relative order-[-1] -mb-[0.06em] pt-5 pb-[clamp(0.75rem,2vw,1.5rem)] lg:order-none lg:pt-0 text-[clamp(3.6rem,9.6vw,12rem)] text-fg"
+        >
+          <span className="sr-only">Martins Ngene, senior full stack engineer: </span>
+          <span data-split data-hide>
+            Systems{' '}
+          </span>
+          <span
+            data-hero-box
+            data-hide
+            aria-hidden="true"
+            className="relative mr-[0.18em] inline-grid h-[0.66em] w-[0.78em] translate-y-[-0.02em] place-items-center rounded-[0.08em] bg-accent align-baseline"
+          >
+            <span className="cursor-blink block h-[0.42em] w-[0.16em] bg-black" />
+          </span>
+          <span data-split data-hide>
+            that run without me.
+          </span>
+        </h1>
       </div>
     </section>
   )
