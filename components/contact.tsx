@@ -13,8 +13,8 @@ export function Contact() {
           Let&rsquo;s talk.
         </h2>
 
-        <div className="mt-[clamp(3rem,6vw,5rem)] grid gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="lg:col-span-6">
+        <div className="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="min-w-0 lg:col-span-6">
             <p className="title max-w-[24ch] text-[clamp(1.6rem,2.6vw,2.4rem)]">
               Tell me what keeps paging you. A flaky pipeline, a process that eats someone&rsquo;s week, a system you want to stop babysitting.
             </p>
@@ -37,7 +37,7 @@ export function Contact() {
               ))}
             </ul>
           </div>
-          <div className="lg:col-span-6 lg:self-end">
+          <div className="min-w-0 lg:col-span-6 lg:self-end">
             <Terminal />
           </div>
         </div>
