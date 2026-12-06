@@ -1,64 +1,82 @@
 import type { Metadata, Viewport } from 'next'
-import { Syne, Playfair_Display, IBM_Plex_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
+import { site, socials } from '@/lib/content'
+import { ACCENT, ACCENT_INK_LIGHT, ACCENT_INK_DARK } from '@/lib/brand'
 import './globals.css'
 
-const syne = Syne({
-  subsets: ['latin'],
-  variable: '--font-syne',
+// Self-hosted Archivo variable for
+// the body text.
+const archivo = localFont({
+  src: './fonts/archivo-var.woff2',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-archivo',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+  fallback: ['Arial Narrow', 'ui-sans-serif', 'system-ui', 'sans-serif'],
 })
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  variable: '--font-playfair',
-})
-
-const ibmPlexMono = IBM_Plex_Mono({
-  subsets: ['latin'],
-  weight: ['300', '400', '500'],
-  variable: '--font-ibm-plex-mono',
+// JetBrains Mono variable (wght 100-800): display headlines at 800, labels at 400-500.
+const jbMono = localFont({
+  src: './fonts/jetbrains-mono-var.woff2',
+  weight: '100 800',
+  style: 'normal',
+  display: 'swap',
+  variable: '--font-jb-mono',
+  fallback: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace'],
 })
 
 export const metadata: Metadata = {
-  title: 'Martins Ngene — Full Stack Engineer | TypeScript, GraphQL, Automation',
-  description:
-    'Martins Ngene is a Full Stack Engineer specialising in TypeScript, GraphQL, React, Next.js, Node.js, and automation systems. Building scalable web architecture and modern applications.',
+  metadataBase: new URL(site.url),
+  title: {
+    default: site.title,
+    template: `%s | ${site.name}`,
+  },
+  description: site.description,
+  applicationName: site.name,
+  authors: [{ name: site.name, url: site.url }],
+  creator: site.name,
+  publisher: site.name,
   keywords: [
     'Martins Ngene',
-    'Full Stack Engineer',
-    'Full Stack Developer',
-    'Software Engineer',
-    'TypeScript Developer',
-    'GraphQL Developer',
-    'React Developer',
-    'Next.js Developer',
-    'Node.js Developer',
+    'Senior Full Stack Engineer',
+    'Senior Software Engineer',
+    'Distributed Systems Engineer',
+    'Applied AI Engineer',
     'Automation Engineer',
-    'Web Developer',
-    'Frontend Engineer',
-    'Backend Engineer',
+    'TypeScript',
+    'Go',
+    'Node.js',
+    'NestJS',
+    'GraphQL',
+    'Hasura',
+    'PostgreSQL',
+    'Next.js',
+    'React',
+    'AWS',
+    'Remote Software Engineer Nigeria',
   ],
-  authors: [{ name: 'Martins Ngene' }],
-  creator: 'Martins Ngene',
-  metadataBase: new URL('https://martinsngene.com'),
-  alternates: {
-    canonical: '/',
-  },
+  alternates: { canonical: '/' },
+  category: 'technology',
+  formatDetection: { telephone: false, address: false, email: false },
   openGraph: {
-    type: 'website',
+    type: 'profile',
     locale: 'en_US',
     url: '/',
-    title: 'Martins Ngene — Full Stack Engineer',
-    description:
-      'Full Stack Engineer specialising in TypeScript, GraphQL, React, Next.js, and automation systems. Building scalable web architecture.',
-    siteName: 'Martins Ngene',
+    siteName: site.name,
+    title: site.title,
+    description: site.description,
+    firstName: 'Martins',
+    lastName: 'Ngene',
+    username: 'martins-ngene',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Martins Ngene — Full Stack Engineer',
-    description:
-      'Full Stack Engineer specialising in TypeScript, GraphQL, React, Next.js, and automation systems.',
-    creator: '@martinsngene',
+    title: site.title,
+    description: site.description,
+    creator: site.twitter,
+    site: site.twitter,
   },
   robots: {
     index: true,
@@ -66,59 +84,101 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
+      'max-video-preview': -1,
     },
-  },
-  icons: {
-    icon: { url: '/favicon.svg', type: 'image/svg+xml' },
   },
 }
 
 export const viewport: Viewport = {
-  themeColor: '#F7F5F0',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
+  colorScheme: 'light dark',
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
 }
+
+const bootScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem('theme');if(t!=='light'&&t!=='dark'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}d.dataset.theme=t;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}}catch(e){}})()`
 
 const jsonLd = {
   '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Martins Ngene',
-  url: 'https://martinsngene.com',
-  jobTitle: 'Full Stack Engineer',
-  description:
-    'Full Stack Engineer specialising in TypeScript, GraphQL, React, Next.js, Node.js, and automation systems.',
-  knowsAbout: [
-    'TypeScript',
-    'GraphQL',
-    'React',
-    'Next.js',
-    'Node.js',
-    'NestJS',
-    'PostgreSQL',
-    'Docker',
-    'Automation',
-    'Web Development',
-    'Software Engineering',
+  '@graph': [
+    {
+      '@type': 'WebSite',
+      '@id': `${site.url}/#website`,
+      url: site.url,
+      name: site.name,
+      description: site.description,
+      inLanguage: 'en',
+      publisher: { '@id': `${site.url}/#person` },
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': `${site.url}/#profile`,
+      url: site.url,
+      name: site.title,
+      isPartOf: { '@id': `${site.url}/#website` },
+      mainEntity: { '@id': `${site.url}/#person` },
+      dateModified: '2026-12-06',
+    },
+    {
+      '@type': 'Person',
+      '@id': `${site.url}/#person`,
+      name: site.name,
+      givenName: 'Martins',
+      familyName: 'Ngene',
+      url: site.url,
+      email: `mailto:${site.email}`,
+      image: `${site.url}/opengraph-image`,
+      jobTitle: site.role,
+      description: site.description,
+      homeLocation: { '@type': 'Country', name: 'Nigeria' },
+      knowsLanguage: ['English', 'Igbo', 'Japanese', 'Spanish'],
+      worksFor: { '@type': 'Organization', name: 'FlowKeit', url: 'https://flowkeit.com' },
+      hasOccupation: {
+        '@type': 'Occupation',
+        name: site.role,
+        occupationLocation: { '@type': 'Country', name: 'Nigeria' },
+        skills: 'TypeScript, Go, Python, Node.js, NestJS, GraphQL, PostgreSQL, React, Next.js, AWS, Kubernetes, LLM automation',
+      },
+      knowsAbout: [
+        'Distributed systems',
+        'Event-driven architecture',
+        'Workflow automation',
+        'Applied AI',
+        'TypeScript',
+        'Go',
+        'GraphQL',
+        'PostgreSQL',
+        'Cloud infrastructure',
+      ],
+      sameAs: socials.map((s) => s.href),
+    },
   ],
-  sameAs: ['https://github.com/martins-ngene', 'https://linkedin.com/in/martinsngene'],
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${playfair.variable} ${ibmPlexMono.variable}`}>
+    <html lang="en" data-theme="light" className={`${archivo.variable} ${jbMono.variable}`} suppressHydrationWarning>
       <head>
+        {/* Runs before paint: theme (saved or system) and motion gating, so nothing flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <style>{`:root{--accent:${ACCENT};--accent-ink:${ACCENT_INK_LIGHT}}[data-theme='dark']{--accent-ink:${ACCENT_INK_DARK}}`}</style>
+      </head>
+      <body>
+        <a href="#main" className="skip-link">
+          Skip to content
+        </a>
+        {children}
         <script
           type="application/ld+json"
+          // eslint-disable-next-line react/no-danger
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
-      </head>
-      <body className="font-sans antialiased overflow-x-hidden">
-        {children}
         <Analytics />
       </body>
     </html>

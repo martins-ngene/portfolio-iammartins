@@ -1,128 +1,75 @@
-"use client"
-
-import { useFadeIn } from "@/hooks/use-fade-in"
-
-const tags = [
-  { label: "TypeScript", highlight: true },
-  { label: "GraphQL", highlight: true },
-  { label: "Hasura", highlight: true },
-  { label: "React", highlight: false },
-  { label: "Next.js", highlight: false },
-  { label: "Node.js", highlight: false },
-  { label: "n8n / Make", highlight: false },
-  { label: "PostgreSQL", highlight: false },
-  { label: "Docker", highlight: false },
-  { label: "NestJS", highlight: false },
-  { label: "Agentic AI", highlight: false },
-  { label: "Generative AI", highlight: false },
-  { label: "CI/CD", highlight: false },
-]
-
-const stats = [
-  { num: "5+", label: "Years building" },
-  { num: "25h", label: "Saved weekly via automation" },
-  { num: "9", label: "Core skill domains" },
-]
+import { site } from '@/lib/content'
+import { Globe } from './globe'
+import { ClockBadge } from './clock-badge'
+import { Roll, ArrowOut, ArrowDown } from './btn-parts'
 
 export function Hero() {
-  const { ref, isVisible } = useFadeIn({ threshold: 0.1 })
-
   return (
     <section
-      ref={ref as React.RefObject<HTMLElement>}
-      id="hero"
-      className={`min-h-svh grid grid-cols-1 lg:grid-cols-2 border-b border-rule pt-14 section-reveal ${isVisible ? "is-visible" : ""}`}
+      id="top"
+      data-hero
+      aria-labelledby="hero-title"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-bg pt-[var(--header-h)] lg:h-[100svh] lg:min-h-[600px]"
     >
-      {/* Left */}
-      <div className="stagger-child border-b lg:border-b-0 lg:border-r border-rule px-[clamp(1.5rem,5vw,4.5rem)] py-[clamp(3rem,8vw,7rem)] flex flex-col justify-between gap-10">
-        <div>
-          <p className="font-mono text-[0.7rem] tracking-[0.18em] uppercase text-fire mb-8">
-            Martins Ngene &middot; Full Stack Engineer
-          </p>
-          <h1 className="font-serif text-[clamp(3rem,6.5vw,6rem)] leading-none font-black tracking-tight text-foreground mb-6">
-            I build systems
-            <br />
-            {"that "}
-            <em className="italic font-normal text-fire">
-              scale
-              <br />
-              seamlessly.
-            </em>
-          </h1>
-          <p className="text-base text-ink3 leading-relaxed max-w-[440px] mb-10">
-            {"I'm a full-stack engineer working at the intersection of "}
-            <strong className="text-foreground font-semibold">product engineering</strong>
-            {", "}
-            <strong className="text-foreground font-semibold">API design</strong>
-            {", and "}
-            <strong className="text-foreground font-semibold">automation architecture</strong>
-            {". I don't just build features — I build systems that remove themselves from the critical path."}
-          </p>
-          <div className="flex gap-3 flex-wrap">
-            <a
-              href="https://github.com/martins-ngene"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 font-sans text-[0.78rem] font-bold tracking-wider uppercase bg-ink text-paper border-[1.5px] border-ink transition-colors hover:bg-fire hover:border-fire"
-            >
-              {"View GitHub →"}
-            </a>
-            <a
-              href="#contact"
-              className="inline-flex items-center gap-2 px-6 py-3 font-sans text-[0.78rem] font-bold tracking-wider uppercase bg-transparent text-foreground border-[1.5px] border-rule transition-colors hover:border-foreground"
-            >
-              Get in Touch
-            </a>
-          </div>
+      <div className="wrap flex min-h-0 flex-1 flex-col">
+        {/* status rail */}
+        <div data-hero-rail data-hide className="label relative z-30 order-[-2] flex items-center justify-between border-b border-line py-3 text-muted lg:order-none lg:py-[min(0.75rem,1.4svh)]">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+            <span className="md:hidden">{site.availabilityShort}</span>
+            <span className="hidden md:inline">{site.availability}</span>
+          </span>
+          {/* on phones the location lives in the menu */}
+          <span className="hidden md:inline">{site.workMode}</span>
+          <ClockBadge />
         </div>
 
-        {/* Stats */}
-        <div className="flex gap-6 items-center flex-wrap">
-          {stats.map((stat, i) => (
-            <div key={stat.label} className="contents">
-              {i > 0 && <div className="w-px h-10 bg-rule hidden sm:block" />}
-              <div className="flex flex-col">
-                <span className="font-serif text-3xl font-black leading-none text-foreground">
-                  {stat.num}
-                </span>
-                <span className="font-mono text-[0.62rem] tracking-wider uppercase text-ink4">
-                  {stat.label}
-                </span>
-              </div>
+        <div className="grid flex-1 grid-cols-1 gap-6 py-6 lg:min-h-0 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)] lg:gap-8 lg:py-[min(1.5rem,2.5svh)]">
+          <div className="order-2 flex flex-col justify-end gap-6 lg:order-1 lg:col-span-4 lg:min-h-0 lg:gap-[min(1.5rem,2.5svh)] lg:pb-2">
+            <p data-hero-copy data-hide className="max-w-[38ch] text-[1.0625rem] leading-relaxed text-muted lg:text-[clamp(0.95rem,2svh,1.125rem)]">
+              I&rsquo;m <strong className="font-semibold text-fg">Martins Ngene</strong>, a senior full stack engineer. I build
+              distributed backends, event-driven pipelines and AI automation in TypeScript, Go and Python, then make them
+              observable enough to leave alone.
+            </p>
+            <div data-hero-cta data-hide className="flex flex-wrap gap-3">
+              <a href={`mailto:${site.email}`} className="btn btn-ink">
+                <Roll>Email me</Roll>
+                <ArrowOut />
+              </a>
+              <a href="#work" className="btn btn-line">
+                <Roll>See the work</Roll>
+                <ArrowDown />
+              </a>
             </div>
-          ))}
-        </div>
-      </div>
-
-      {/* Right */}
-      <div className="stagger-child hidden lg:flex flex-col justify-end px-[clamp(1.5rem,5vw,4.5rem)] py-[clamp(3rem,8vw,7rem)] bg-paper2 relative overflow-hidden">
-        {/* Decorative circles */}
-        <div className="absolute -top-8 -right-8 w-[420px] h-[420px] border border-rule rounded-full opacity-50" />
-        <div className="absolute top-8 right-8 w-[320px] h-[320px] border border-rule rounded-full opacity-40" />
-
-        <div className="relative z-10">
-          <div className="font-serif text-[6rem] leading-[0.7] text-fire opacity-25 mb-2">
-            {'"'}
           </div>
-          <p className="font-serif text-[clamp(1.1rem,2vw,1.45rem)] italic leading-relaxed text-ink2 mb-6">
-            A process that runs on human attention is a system waiting to be built. My job is to
-            build it well enough that it stops needing me.
-          </p>
-          <div className="flex flex-wrap gap-[0.4rem] mt-8">
-            {tags.map((tag) => (
-              <span
-                key={tag.label}
-                className={
-                  tag.highlight
-                    ? "font-mono text-[0.65rem] px-3 py-1 bg-fire-bg border border-fire text-fire tracking-wider"
-                    : "font-mono text-[0.65rem] px-3 py-1 bg-paper border border-rule text-ink3 tracking-wider"
-                }
-              >
-                {tag.label}
-              </span>
-            ))}
+
+          <div data-hero-globe data-hide className="relative order-1 aspect-square w-full lg:order-2 lg:col-span-8 lg:aspect-auto lg:h-full lg:min-h-0">
+            <Globe />
+            <p className="label pointer-events-none absolute right-0 bottom-0 hidden text-muted lg:block">Drag to rotate</p>
           </div>
         </div>
+
+        <h1
+          id="hero-title"
+          data-hero-title
+          className="display relative order-[-1] -mb-[0.06em] pt-5 pb-[clamp(0.75rem,2vw,1.5rem)] lg:order-none lg:pt-0 text-[clamp(2.5rem,10.5vw,12rem)] lg:text-[clamp(3rem,min(7.3vw,13.5svh),10rem)] lg:max-w-[10.6em] text-fg"
+        >
+          <span className="sr-only">Martins Ngene, senior full stack engineer: </span>
+          <span data-split data-hide>
+            Systems{' '}
+          </span>
+          <span
+            data-hero-box
+            data-hide
+            aria-hidden="true"
+            className="relative mr-[0.18em] inline-grid h-[0.66em] w-[0.78em] translate-y-[-0.02em] place-items-center rounded-[0.08em] bg-accent align-baseline"
+          >
+            <span className="cursor-blink block h-[0.42em] w-[0.16em] bg-black" />
+          </span>
+          <span data-split data-hide>
+            that run without me.
+          </span>
+        </h1>
       </div>
     </section>
   )

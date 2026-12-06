@@ -1,83 +1,46 @@
-"use client"
-
-import { Mail } from "lucide-react"
-import { useFadeIn } from "@/hooks/use-fade-in"
-
-const links = [
-  {
-    label: "LinkedIn",
-    platform: "linkedin.com/in/martins-ngene",
-    href: "https://www.linkedin.com/in/martins-ngene/",
-  },
-  {
-    label: "GitHub",
-    platform: "github.com/martins-ngene",
-    href: "https://github.com/martins-ngene",
-  },
-  {
-    label: "X / Twitter",
-    platform: "x.com/martins_ngene",
-    href: "https://x.com/martins_ngene",
-  },
-  {
-    label: "Email",
-    platform: "contact@iammartins.com",
-    href: "mailto:contact@iammartins.com",
-  },
-]
+import { site, socials } from '@/lib/content'
+import { Terminal } from './terminal'
+import { CopyEmail } from './copy-email'
+import { Roll, ArrowOut } from './btn-parts'
 
 export function Contact() {
-  const { ref, isVisible } = useFadeIn()
-
   return (
-    <section ref={ref as React.RefObject<HTMLElement>} id="contact" className={`py-[clamp(5rem,10vw,10rem)] section-reveal ${isVisible ? "is-visible" : ""}`}>
-      <div className="max-w-[1280px] mx-auto px-[clamp(1.5rem,5vw,4.5rem)]">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-start">
-          {/* Left */}
-          <div className="stagger-child">
-            <h2 className="font-serif text-[clamp(2.5rem,5.5vw,4.5rem)] font-black leading-none tracking-tight mb-6">
-              {"Let's build"}
-              <br />
-              <em className="italic font-normal text-fire">
-                something
-                <br />
-                real.
-              </em>
-            </h2>
-            <p className="text-base text-ink3 leading-relaxed max-w-[400px] mb-8">
-              {"I'm open to senior engineering roles, interesting consulting work, and conversations worth having."}
-            </p>
-            <a
-              href="mailto:contact@iammartins.com"
-              className="inline-flex items-center gap-3 font-mono text-[0.9rem] text-foreground border-b-2 border-fire pb-1 transition-colors hover:text-fire"
-            >
-              <Mail size={16} />
-              contact@iammartins.com
-            </a>
-          </div>
+    <section id="contact" data-contact aria-labelledby="contact-title" className="relative overflow-hidden bg-accent text-black">
+      <div className="wrap py-[clamp(5rem,10vw,9rem)]">
+        <p className="label mb-6 text-black" aria-hidden="true">
+          $ ssh martins@iammartins.com
+        </p>
+        <h2 id="contact-title" data-split-scrub className="display text-[clamp(2.4rem,15vw,16rem)] whitespace-nowrap">
+          Let&rsquo;s talk.
+        </h2>
 
-          {/* Right */}
-          <div className="stagger-child pt-2">
-            <ul className="list-none border-t border-rule">
-              {links.map((link) => (
-                <li key={link.label} className="border-b border-rule">
-                  <a
-                    href={link.href}
-                    target={link.href.startsWith("http") ? "_blank" : undefined}
-                    rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="flex items-center justify-between py-5 text-[0.88rem] font-semibold text-ink3 transition-all hover:text-fire hover:pl-2 group"
-                  >
-                    <span>{link.label}</span>
-                    <span className="font-mono text-[0.62rem] tracking-wider uppercase text-ink4 mr-auto ml-4">
-                      {link.platform}
+        <div className="mt-[clamp(3rem,6vw,5rem)] grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <div className="min-w-0 lg:col-span-6">
+            <p className="title max-w-[24ch] text-[clamp(1.6rem,2.6vw,2.4rem)]">
+              Tell me what keeps paging you. A flaky pipeline, a process that eats someone&rsquo;s week, a system you want to stop babysitting.
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <a href={`mailto:${site.email}`} className="btn btn-black">
+                <Roll>{site.email}</Roll>
+                <ArrowOut />
+              </a>
+              <CopyEmail email={site.email} />
+            </div>
+            <ul className="mt-12 border-t border-black/25">
+              {socials.map((s) => (
+                <li key={s.label} className="border-b border-black/25">
+                  <a href={s.href} target="_blank" rel="me noopener" className="group flex min-h-14 items-center justify-between gap-4 py-3">
+                    <span className="title text-[1.5rem] transition-transform duration-300 [transition-timing-function:var(--ease-emphasized)] group-hover:translate-x-2">
+                      {s.label}
                     </span>
-                    <span className="text-base transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5">
-                      {"↗"}
-                    </span>
+                    <span className="label text-[0.8125rem] text-black">{s.handle}</span>
                   </a>
                 </li>
               ))}
             </ul>
+          </div>
+          <div className="min-w-0 lg:col-span-6 lg:self-end">
+            <Terminal />
           </div>
         </div>
       </div>
