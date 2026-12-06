@@ -6,6 +6,8 @@ export type Theme = 'light' | 'dark'
   black page contracts back into it. Falls back to an instant switch where the API
   is missing or reduced motion is on.
 */
+let lastAnim: Animation | null = null
+
 export function applyTheme(next: Theme | 'toggle', origin?: { x: number; y: number }): Theme {
   const html = document.documentElement
   const target: Theme = next === 'toggle' ? (html.dataset.theme === 'dark' ? 'light' : 'dark') : next
@@ -19,7 +21,9 @@ export function applyTheme(next: Theme | 'toggle', origin?: { x: number; y: numb
   }
 
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
-  const doc = document as Document & { startViewTransition?: (cb: () => void) => { ready: Promise<void> } }
+  const doc = document as Document & {
+    startViewTransition?: (cb: () => void) => { ready: Promise<void>; finished: Promise<void> }
+  }
   if (!doc.startViewTransition || reduce) {
     commit()
     return target
@@ -31,6 +35,10 @@ export function applyTheme(next: Theme | 'toggle', origin?: { x: number; y: numb
   const toDark = target === 'dark'
   html.dataset.vt = toDark ? 'to-dark' : 'to-light'
 
+  // A previous reveal keeps its last frame (fill: forwards) while its transition
+  // finishes. Left alone, it would clip the *next* transition's snapshot and the
+  // page would flip before the circle arrives, so stop it first.
+  lastAnim?.cancel()
   const vt = doc.startViewTransition(commit)
   vt.ready.then(() => {
     const small = `circle(0px at ${x}px ${y}px)`
@@ -44,7 +52,13 @@ export function applyTheme(next: Theme | 'toggle', origin?: { x: number; y: numb
         fill: 'forwards',
       },
     )
-    anim.finished.finally(() => delete html.dataset.vt)
+    lastAnim = anim
+  })
+  vt.finished.finally(() => {
+    // the pseudo-elements are gone now; release the animation so it can't leak
+    lastAnim?.cancel()
+    lastAnim = null
+    delete html.dataset.vt
   })
   return target
 }
