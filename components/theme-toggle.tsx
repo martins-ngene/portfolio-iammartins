@@ -1,36 +1,42 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { applyTheme, type Theme } from '@/lib/theme'
 
 export function ThemeToggle() {
-  const [theme, setTheme] = useState<'light' | 'dark' | null>(null)
+  const [theme, setTheme] = useState<Theme | null>(null)
 
   useEffect(() => {
-    setTheme((document.documentElement.dataset.theme as 'light' | 'dark') ?? 'light')
+    const html = document.documentElement
+    setTheme((html.dataset.theme as Theme) ?? 'light')
+    // keep the icon in sync when something else (the terminal) changes the theme
+    const mo = new MutationObserver(() => setTheme(html.dataset.theme as Theme))
+    mo.observe(html, { attributes: true, attributeFilter: ['data-theme'] })
     const mq = matchMedia('(prefers-color-scheme: dark)')
     const onChange = (e: MediaQueryListEvent) => {
       if (localStorage.getItem('theme')) return
-      const t = e.matches ? 'dark' : 'light'
-      document.documentElement.dataset.theme = t
-      setTheme(t)
+      applyTheme(e.matches ? 'dark' : 'light')
     }
     mq.addEventListener('change', onChange)
-    return () => mq.removeEventListener('change', onChange)
+    return () => {
+      mo.disconnect()
+      mq.removeEventListener('change', onChange)
+    }
   }, [])
-
-  const toggle = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    document.documentElement.dataset.theme = next
-    try {
-      localStorage.setItem('theme', next)
-    } catch {}
-    setTheme(next)
-  }
 
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'
 
   return (
-    <button type="button" onClick={toggle} aria-label={label} title={label} className="btn btn-line !h-10 !w-10 !min-h-10 !p-0">
+    <button
+      type="button"
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect()
+        applyTheme('toggle', { x: r.left + r.width / 2, y: r.top + r.height / 2 })
+      }}
+      aria-label={label}
+      title={label}
+      className="btn btn-line !h-10 !w-10 !min-h-10 !p-0"
+    >
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
         {theme === 'dark' ? (
           <>

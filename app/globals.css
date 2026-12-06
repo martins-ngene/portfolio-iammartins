@@ -71,7 +71,6 @@
     font-stretch: 100%;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    transition: background-color 400ms var(--ease-standard), color 400ms var(--ease-standard);
   }
   ::selection { background: var(--accent); color: var(--on-accent); }
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
@@ -242,3 +241,14 @@ main > section, footer { overflow-x: clip; }
 html.lenis, html.lenis body { height: auto; }
 .lenis.lenis-smooth { scroll-behavior: auto !important; }
 .lenis.lenis-stopped { overflow: hidden; }
+
+/* Theme switch: one uniform reveal of the whole page (see lib/theme.ts) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+[data-vt='to-dark']::view-transition-old(root) { z-index: 1; }
+[data-vt='to-dark']::view-transition-new(root) { z-index: 2; }
+[data-vt='to-light']::view-transition-old(root) { z-index: 2; }
+[data-vt='to-light']::view-transition-new(root) { z-index: 1; }

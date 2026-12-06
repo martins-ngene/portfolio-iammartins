@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { createShell, type Line } from '@/lib/shell'
+import { applyTheme } from '@/lib/theme'
 
 const WELCOME: Line[] = [
   { kind: 'dim', text: 'Martins OS 6.0 LTS (GNU/Linux 6.12.0-martins x86_64)' },
@@ -28,13 +29,8 @@ export function Terminal() {
           else window.open(url, '_blank', 'noopener')
         },
         setTheme: (t) => {
-          const html = document.documentElement
-          const next = t === 'toggle' ? (html.dataset.theme === 'dark' ? 'light' : 'dark') : t
-          html.dataset.theme = next
-          try {
-            localStorage.setItem('theme', next)
-          } catch {}
-          return next
+          const r = input.current?.getBoundingClientRect()
+          return applyTheme(t, r ? { x: r.left + 40, y: r.top + r.height / 2 } : undefined)
         },
         sleep: (ms) =>
           new Promise<boolean>((resolve) => {
