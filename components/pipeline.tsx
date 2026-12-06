@@ -6,7 +6,7 @@ import { ACCENT } from '@/lib/brand'
 function Diagram() {
   const mono = { fontFamily: 'var(--font-plex-mono)' }
   return (
-    <svg viewBox="0 0 720 440" className="h-auto w-full" role="img" aria-label="Invoice pipeline: invoices flow from an inbox through a webhook gateway, LLM validation and Postgres matching, then are either posted automatically or routed to the ops team as exceptions." style={mono}>
+    <svg viewBox="0 0 720 440" className="h-auto w-full lg:h-full lg:max-h-full" role="img" aria-label="Invoice pipeline: invoices flow from an inbox through a webhook gateway, LLM validation and Postgres matching, then are either posted automatically or routed to the ops team as exceptions." style={mono}>
       <defs>
         <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
           <line x1="0" y1="0" x2="0" y2="5" stroke="#000" strokeWidth="1.2" />
@@ -107,13 +107,13 @@ function Diagram() {
 export function Pipeline() {
   return (
     <section id="pipeline" data-pipeline aria-labelledby="pipeline-title" className="relative bg-bg">
-      <div data-pipeline-pin className="wrap flex min-h-[100svh] flex-col justify-center gap-8 py-[clamp(4rem,8vw,6rem)] lg:py-10">
+      <div data-pipeline-pin className="wrap flex min-h-[100svh] flex-col justify-center gap-8 py-[clamp(4rem,8vw,6rem)] lg:h-[100svh] lg:min-h-[600px] lg:gap-[min(2rem,3svh)] lg:pt-[calc(var(--header-h)+min(1rem,2svh))] lg:pb-[min(2rem,3svh)]">
         <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <p className="label mb-4 text-muted" aria-hidden="true">
+            <p className="label mb-4 text-muted lg:mb-[min(1rem,1.5svh)]" aria-hidden="true">
               <span className="text-accent">$</span> systemctl status invoice-pipeline
             </p>
-            <h2 id="pipeline-title" data-split-scroll data-hide className="display text-[clamp(2.8rem,6.4vw,7rem)]">
+            <h2 id="pipeline-title" data-split-scroll data-hide className="display text-[clamp(2.8rem,6.4vw,7rem)] lg:text-[clamp(2.4rem,min(5.6vw,8.5svh),7rem)]">
               {pipeline.title}
             </h2>
           </div>
@@ -122,19 +122,19 @@ export function Pipeline() {
           </p>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12 lg:gap-10">
-          <ol className="order-2 grid grid-cols-1 gap-0 sm:grid-cols-2 lg:order-1 lg:col-span-4 lg:grid-cols-1">
+        <div className="grid gap-6 lg:min-h-0 lg:flex-1 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)] lg:gap-10">
+          <ol className="order-2 grid grid-cols-1 gap-0 sm:grid-cols-2 lg:order-1 lg:col-span-4 lg:grid-cols-1 lg:content-center">
             {pipeline.steps.map((s, i) => (
-              <li key={s.k} data-pl-step className="border-t border-line py-4 transition-opacity duration-300 lg:opacity-35 [&.is-active]:opacity-100">
+              <li key={s.k} data-pl-step className="border-t border-line py-4 lg:py-[min(1rem,1.6svh)] transition-opacity duration-300 lg:opacity-35 [&.is-active]:opacity-100">
                 <div className="flex items-baseline gap-3">
                   <span className="label text-accent-ink">0{i + 1}</span>
-                  <span className="title text-[1.6rem]">{s.k}</span>
+                  <span className="title text-[1.6rem] lg:text-[clamp(1.25rem,3svh,1.6rem)]">{s.k}</span>
                 </div>
-                <p className="mt-2 max-w-[42ch] text-[0.95rem] text-muted">{s.body}</p>
+                <p className="mt-2 max-w-[42ch] text-[0.95rem] text-muted lg:mt-1 lg:text-[clamp(0.8rem,1.75svh,0.95rem)]">{s.body}</p>
               </li>
             ))}
           </ol>
-          <div data-fade data-hide className="order-1 overflow-hidden rounded-[var(--shape-xl)] bg-accent p-3 text-black sm:p-6 lg:order-2 lg:col-span-8">
+          <div data-fade data-hide className="order-1 flex items-center justify-center overflow-hidden rounded-[var(--shape-xl)] bg-accent p-3 text-black sm:p-6 lg:order-2 lg:col-span-8 lg:h-full lg:min-h-0 lg:p-[min(1.5rem,2.5svh)]">
             <Diagram />
           </div>
         </div>

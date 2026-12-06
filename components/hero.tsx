@@ -8,11 +8,11 @@ export function Hero() {
       id="top"
       data-hero
       aria-labelledby="hero-title"
-      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-bg pt-[var(--header-h)]"
+      className="relative flex min-h-[100svh] flex-col overflow-hidden bg-bg pt-[var(--header-h)] lg:h-[100svh] lg:min-h-[600px]"
     >
-      <div className="wrap flex flex-1 flex-col">
+      <div className="wrap flex min-h-0 flex-1 flex-col">
         {/* status rail */}
-        <div data-hero-rail data-hide className="label order-[-2] flex lg:order-none items-center justify-between border-b border-line py-3 text-muted">
+        <div data-hero-rail data-hide className="label order-[-2] flex lg:order-none items-center justify-between border-b border-line py-3 text-muted lg:py-[min(0.75rem,1.4svh)]">
           <span className="flex items-center gap-2">
             <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
             {site.availability}
@@ -23,9 +23,9 @@ export function Hero() {
           </span>
         </div>
 
-        <div className="grid flex-1 grid-cols-1 gap-6 py-6 lg:grid-cols-12 lg:gap-8">
-          <div className="order-2 flex flex-col justify-end gap-6 lg:order-1 lg:col-span-4 lg:pb-4">
-            <p data-hero-copy data-hide className="max-w-[38ch] text-[1.0625rem] leading-relaxed text-muted lg:text-[1.125rem]">
+        <div className="grid flex-1 grid-cols-1 gap-6 py-6 lg:min-h-0 lg:grid-cols-12 lg:grid-rows-[minmax(0,1fr)] lg:gap-8 lg:py-[min(1.5rem,2.5svh)]">
+          <div className="order-2 flex flex-col justify-end gap-6 lg:order-1 lg:col-span-4 lg:min-h-0 lg:gap-[min(1.5rem,2.5svh)] lg:pb-2">
+            <p data-hero-copy data-hide className="max-w-[38ch] text-[1.0625rem] leading-relaxed text-muted lg:text-[clamp(0.95rem,2svh,1.125rem)]">
               I&rsquo;m <strong className="font-semibold text-fg">Martins Ngene</strong>, a senior full stack engineer. I build
               distributed backends, event-driven pipelines and AI automation in TypeScript, Go and Python, then make them
               observable enough to leave alone.
@@ -40,7 +40,7 @@ export function Hero() {
             </div>
           </div>
 
-          <div data-hero-globe data-hide className="relative order-1 aspect-square w-full lg:order-2 lg:col-span-8 lg:aspect-auto lg:min-h-[56vh]">
+          <div data-hero-globe data-hide className="relative order-1 aspect-square w-full lg:order-2 lg:col-span-8 lg:aspect-auto lg:h-full lg:min-h-0">
             <Globe />
             <p className="label pointer-events-none absolute right-0 bottom-0 hidden text-muted lg:block">Drag to rotate</p>
           </div>
@@ -49,7 +49,7 @@ export function Hero() {
         <h1
           id="hero-title"
           data-hero-title
-          className="display relative order-[-1] -mb-[0.06em] pt-5 pb-[clamp(0.75rem,2vw,1.5rem)] lg:order-none lg:pt-0 text-[clamp(3.6rem,9.6vw,12rem)] text-fg"
+          className="display relative order-[-1] -mb-[0.06em] pt-5 pb-[clamp(0.75rem,2vw,1.5rem)] lg:order-none lg:pt-0 text-[clamp(3.6rem,9.6vw,12rem)] lg:text-[clamp(4rem,min(9.6vw,15.5svh),12rem)] lg:max-w-[8.8em] text-fg"
         >
           <span className="sr-only">Martins Ngene, senior full stack engineer: </span>
           <span data-split data-hide>
