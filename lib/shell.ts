@@ -480,7 +480,7 @@ export function createShell(io: ShellIO) {
         o(flags.has('a') ? 'Linux iammartins 6.12.0-martins #1 SMP PREEMPT_DYNAMIC x86_64 GNU/Linux' : 'Linux')
         return { out, code: 0 }
       case 'date':
-        o(new Date().toLocaleString('en-GB', { timeZone: 'Africa/Lagos', dateStyle: 'full', timeStyle: 'long' }))
+        o(new Date().toLocaleString('en-GB', { timeZone: 'Africa/Lagos', dateStyle: 'full', timeStyle: 'medium' }) + ' UTC+1')
         return { out, code: 0 }
       case 'uptime':
         o(`up ${uptime()} this session, 6 years in production, load average: 0.42, 0.37, 0.31`)

@@ -11,7 +11,7 @@ export function Footer() {
           </p>
           <p className="flex items-center gap-3">
             <span className="h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
-            All systems operational, <LocalClock /> WAT
+            All systems operational, <LocalClock /> UTC+1
           </p>
           <a href="#top" className="underline decoration-accent underline-offset-4">
             Back to top

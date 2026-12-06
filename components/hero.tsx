@@ -20,8 +20,8 @@ export function Hero() {
           </span>
           {/* on phones the location lives in the menu */}
           <span className="hidden md:inline">{site.workMode}</span>
-          <span title="Martins' local time (West Africa Time)">
-            <LocalClock /> WAT
+          <span title="Martins' local time (UTC+1)">
+            <LocalClock /> UTC+1
           </span>
         </div>
 
