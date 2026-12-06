@@ -42,8 +42,8 @@ export function About() {
           About Martins
         </h2>
         <p data-spread className="display flex justify-between text-[7.8vw]">
-          <span className="sr-only">Shipping systems since 2021</span>
-          {['Shipping', 'systems', 'since', '2021'].map((w) => (
+          <span className="sr-only">Shipping systems since 2020</span>
+          {['Shipping', 'systems', 'since', '2020'].map((w) => (
             <span key={w} data-spread-word aria-hidden="true">
               {w}
             </span>

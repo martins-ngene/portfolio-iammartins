@@ -9,7 +9,7 @@ export function Work() {
           id="work-title"
           command="git log --graph --first-parent career"
           title="Where I've shipped"
-          lede="Five years across travel, consulting and product teams. Most recent first, the way git prints it."
+          lede="Six years across travel, consulting and product teams. Most recent first, the way git prints it."
         />
 
         <div className="relative mt-[clamp(3rem,7vw,6rem)]">
@@ -47,8 +47,14 @@ export function Work() {
                       {w.company}
                     </span>
                   </h3>
-                  <p className="title mt-3 text-[clamp(1.2rem,1.8vw,1.6rem)] text-muted">
-                    {w.role}, {w.where}
+                  <p className="title mt-3 text-[clamp(1.2rem,1.8vw,1.6rem)] text-muted">{w.role}</p>
+                  <p className="label mt-3 inline-flex items-center gap-2 rounded-full border border-line px-3 py-1.5 text-[0.8125rem] text-fg">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true" className="text-accent-ink">
+                      <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" />
+                      <circle cx="12" cy="9.5" r="2.5" />
+                    </svg>
+                    <span className="sr-only">Location: </span>
+                    {w.where}
                   </p>
                   <p data-fade data-hide className="mt-6 max-w-[60ch] text-[1.0625rem]">
                     {w.summary}

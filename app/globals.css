@@ -12,8 +12,7 @@
   --line: rgb(10 10 10 / 0.12);
   --line-strong: rgb(10 10 10 / 0.28);
   --surface: #f4f4f2;
-  --accent: #ff4f00;
-  --accent-ink: #c43c00; /* orange for small text on white (AA) */
+  /* --accent and --accent-ink come from lib/brand.ts via app/layout.tsx */
   --on-accent: #000000;
   color-scheme: light;
 }
@@ -25,8 +24,6 @@
   --line: rgb(255 255 255 / 0.13);
   --line-strong: rgb(255 255 255 / 0.3);
   --surface: #0d0d0d;
-  --accent: #ff4f00;
-  --accent-ink: #ff6a24;
   --on-accent: #000000;
   color-scheme: dark;
 }

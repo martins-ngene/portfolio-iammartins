@@ -60,7 +60,7 @@ export function Globe() {
     // precomputed screen-space cells: x, y, nx, ny, nz, light, threshold
     let cells = new Float32Array(0)
     let n = 0
-    let fg = '#0a0a0a', accent = '#ff4f00', bg = '#ffffff', muted = '#5e5e5e'
+    let fg = '#0a0a0a', accent = '#000', bg = '#ffffff', muted = '#5e5e5e'
     let mono = 'monospace'
 
     let spin = -0.25 // start centred near Lagos

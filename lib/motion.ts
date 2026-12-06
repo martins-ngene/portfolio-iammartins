@@ -6,6 +6,7 @@ import { DrawSVGPlugin } from 'gsap/DrawSVGPlugin'
 import { MotionPathPlugin } from 'gsap/MotionPathPlugin'
 import { CustomEase } from 'gsap/CustomEase'
 import Lenis from 'lenis'
+import { ACCENT } from './brand'
 
 gsap.registerPlugin(ScrollTrigger, SplitText, ScrambleTextPlugin, DrawSVGPlugin, MotionPathPlugin, CustomEase)
 
@@ -319,9 +320,9 @@ function pipeline() {
     const icon = $$('[data-pl-icon]', g)
     gsap.timeline()
       .to(box, { attr: { fill: '#000' }, duration: 0.12 })
-      .to(txt, { attr: { fill: '#ff4f00' }, duration: 0.12 }, '<')
-      .to(icon, { stroke: '#ff4f00', duration: 0.12 }, '<')
-      .to(box, { attr: { fill: '#ff4f00' }, duration: 0.35 }, '+=0.18')
+      .to(txt, { attr: { fill: ACCENT }, duration: 0.12 }, '<')
+      .to(icon, { stroke: ACCENT, duration: 0.12 }, '<')
+      .to(box, { attr: { fill: ACCENT }, duration: 0.35 }, '+=0.18')
       .to(txt, { attr: { fill: '#000' }, duration: 0.35 }, '<')
       .to(icon, { stroke: '#000', duration: 0.35 }, '<')
   }

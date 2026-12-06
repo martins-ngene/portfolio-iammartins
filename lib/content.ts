@@ -7,7 +7,7 @@ export const site = {
   role: 'Senior Full Stack Engineer',
   title: 'Martins Ngene: Senior Full Stack Engineer, distributed systems and applied AI',
   description:
-    'Martins Ngene is a senior full stack engineer with 5+ years building distributed systems, event-driven backends and AI automation in TypeScript, Go and Python. Based in Nigeria, working remotely.',
+    'Martins Ngene is a senior full stack engineer with 6+ years building distributed systems, event-driven backends and AI automation in TypeScript, Go and Python. Based in Nigeria, working remotely.',
   email: 'contact@iammartins.com',
   location: 'Nigeria, UTC+1',
   twitter: '@martins_ngene',
@@ -24,7 +24,7 @@ export const socials = [
 ]
 
 export const proof = [
-  { value: 5, suffix: '+', label: 'Years shipping production systems' },
+  { value: 6, suffix: '+', label: 'Years shipping production systems, since 2020' },
   { value: 25, suffix: 'h', label: 'Manual work removed every week by one pipeline' },
   { value: 120, prefix: '<', suffix: 'ms', label: 'Search over 5,000+ profiles in ConnectRank' },
   { value: 4, suffix: '', label: 'Companies across three continents' },
@@ -75,7 +75,7 @@ export const work: Role[] = [
     end: 'Jun 2026',
     role: 'Full Stack Engineer',
     company: 'Ventura TRAVEL',
-    where: 'Remote',
+    where: 'Remote – Berlin, Germany',
     summary: 'Event-driven booking, flight and finance systems for a multi-market tour operator.',
     points: [
       'Built an invoice validation pipeline that removed 25 hours of manual work each week by modelling the business rules precisely enough to automate them end to end.',
@@ -106,7 +106,7 @@ export const work: Role[] = [
     end: 'Mar 2023',
     role: 'Senior Software Engineer, Frontend',
     company: 'oLab',
-    where: 'Sydney, remote',
+    where: 'Remote – Sydney, Australia',
     summary: 'Product UI in a fast-moving team where priorities changed weekly.',
     points: [
       'Built React components with clean state management and API integration patterns the team could extend without fear.',
@@ -119,7 +119,7 @@ export const work: Role[] = [
     end: 'Mar 2022',
     role: 'Software Engineer, Frontend',
     company: 'Kleekit',
-    where: 'Hybrid',
+    where: 'Hybrid – Delta State, Nigeria',
     summary: 'Client web projects across industries on tight deadlines.',
     points: [
       'Shipped clean code through ambiguous briefs, design handoffs, browser constraints and multi-stakeholder feedback.',

@@ -1,3 +1,4 @@
+import { ACCENT } from '@/lib/brand'
 /* Black line art on orange. Paths marked data-draw are drawn in by DrawSVG when
    the card arrives; the .flow dash keeps a packet running along the main path. */
 
@@ -7,11 +8,11 @@ function Box({ x, y, w, h = 48, label, sub, solid }: BoxProps) {
   return (
     <g>
       <rect data-draw x={x} y={y} width={w} height={h} rx={6} fill={solid ? '#000' : 'none'} stroke="#000" strokeWidth={1.3} />
-      <text x={x + 12} y={y + (sub ? 20 : 29)} fontSize="12" fill={solid ? '#ff4f00' : '#000'}>
+      <text x={x + 12} y={y + (sub ? 20 : 29)} fontSize="12" fill={solid ? ACCENT : '#000'}>
         {label}
       </text>
       {sub && (
-        <text x={x + 12} y={y + 37} fontSize="10.5" fill={solid ? '#ff4f00' : '#000'} opacity={0.75}>
+        <text x={x + 12} y={y + 37} fontSize="10.5" fill={solid ? ACCENT : '#000'} opacity={0.75}>
           {sub}
         </text>
       )}
@@ -79,7 +80,7 @@ export function Schematic({ slug }: { slug: string }) {
     <Frame title="Task Visualizer flow: a written problem goes to Claude and comes back as a graph of decisions and next steps.">
       <Box x={14} y={112} w={118} label="problem" sub="plain text" />
       <path data-draw d="M200,108 l26,15 v30 l-26,15 l-26,-15 v-30 z" fill="#000" stroke="#000" />
-      <text x={185} y={142} fontSize="11" fill="#ff4f00">claude</text>
+      <text x={185} y={142} fontSize="11" fill={ACCENT}>claude</text>
       <Wire d="M132,136 H174" />
       <Wire d="M226,138 H287" />
       <path data-draw d="M296,138 L352,74 M296,138 L352,138 M296,138 L352,202 M352,74 L420,44 M352,74 L420,96 M352,202 L420,184 M352,202 L420,236" fill="none" stroke="#000" strokeWidth={1.3} />
@@ -93,7 +94,7 @@ export function Schematic({ slug }: { slug: string }) {
         [420, 184, 0],
         [420, 236, 0],
       ].map(([x, y, root], i) => (
-        <circle key={i} cx={x} cy={y} r={root ? 9 : 6} fill={root ? '#000' : '#ff4f00'} stroke="#000" strokeWidth={1.3} />
+        <circle key={i} cx={x} cy={y} r={root ? 9 : 6} fill={root ? '#000' : ACCENT} stroke="#000" strokeWidth={1.3} />
       ))}
       <text x={432} y={48} fontSize="10.5">do</text>
       <text x={432} y={240} fontSize="10.5">defer</text>

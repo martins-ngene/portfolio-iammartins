@@ -1,4 +1,5 @@
 import { pipeline } from '@/lib/content'
+import { ACCENT } from '@/lib/brand'
 
 /* Inferact-style live system diagram, black line art on a signal-orange panel.
    lib/motion.ts runs the packet loop and ties "manual hours" to scroll progress. */
@@ -16,7 +17,7 @@ function Diagram() {
       </defs>
       <g fill="none" stroke="#000" strokeWidth="1.2">
         {/* metrics */}
-        <rect x="20" y="20" width="230" height="128" rx="6" fill="#ff4f00" />
+        <rect x="20" y="20" width="230" height="128" rx="6" fill={ACCENT} />
         <text x="34" y="44" fontSize="11" fill="#000" stroke="none">MANUAL HOURS / WEEK</text>
         <text x="34" y="92" fontSize="44" fontWeight="700" fill="#000" stroke="none" data-pl-hours style={{ fontFamily: 'var(--font-archivo)', fontStretch: '62%' }}>25.0</text>
         <text x="34" y="116" fontSize="10" fill="#000" stroke="none">AUTO-RESOLVED</text>
@@ -35,7 +36,7 @@ function Diagram() {
           {[0, 1, 2].map((i) => (
             <g key={i} transform={`translate(20 ${240 + i * 36})`}>
               <g data-pl-card>
-              <rect width="150" height="30" rx="4" fill="#ff4f00" />
+              <rect width="150" height="30" rx="4" fill={ACCENT} />
               <rect x="8" y="9" width="12" height="12" />
               <text x="30" y="20" fontSize="11" fill="#000" stroke="none" data-pl-id>
                 INV-{1042 + i}
@@ -55,19 +56,19 @@ function Diagram() {
 
         {/* gateway */}
         <circle cx="215" cy="291" r="19" fill="url(#hatch)" />
-        <rect x="178" y="236" width="74" height="22" rx="4" fill="#ff4f00" />
+        <rect x="178" y="236" width="74" height="22" rx="4" fill={ACCENT} />
         <text x="188" y="251" fontSize="10" fill="#000" stroke="none">WEBHOOK</text>
 
         {/* validate */}
         <g data-pl-node="1">
-          <rect x="255" y="252" width="120" height="78" rx="6" fill="#ff4f00" data-pl-box />
+          <rect x="255" y="252" width="120" height="78" rx="6" fill={ACCENT} data-pl-box />
           <text x="268" y="274" fontSize="11" fill="#000" stroke="none" data-pl-text>VALIDATE</text>
           <text x="268" y="290" fontSize="10" fill="#000" stroke="none" data-pl-text>llm → schema</text>
           <path d="M300 306 l5 -9 l5 9 l9 5 l-9 5 l-5 9 l-5 -9 l-9 -5 z" transform="translate(30 -6) scale(0.8)" data-pl-icon />
         </g>
         {/* match */}
         <g data-pl-node="2">
-          <rect x="405" y="252" width="120" height="78" rx="6" fill="#ff4f00" data-pl-box />
+          <rect x="405" y="252" width="120" height="78" rx="6" fill={ACCENT} data-pl-box />
           <text x="418" y="274" fontSize="11" fill="#000" stroke="none" data-pl-text>MATCH</text>
           <text x="418" y="290" fontSize="10" fill="#000" stroke="none" data-pl-text>postgres</text>
           <g data-pl-icon>
@@ -77,18 +78,18 @@ function Diagram() {
         </g>
         {/* route */}
         <g data-pl-node="3">
-          <path d="M565 269 L587 291 L565 313 L543 291 Z" fill="#ff4f00" data-pl-box />
+          <path d="M565 269 L587 291 L565 313 L543 291 Z" fill={ACCENT} data-pl-box />
           <text x="552" y="336" fontSize="10" fill="#000" stroke="none">ROUTE</text>
         </g>
 
         {/* outputs */}
         <g>
-          <rect x="604" y="180" width="102" height="52" rx="6" fill="#ff4f00" />
+          <rect x="604" y="180" width="102" height="52" rx="6" fill={ACCENT} />
           <text x="614" y="200" fontSize="10" fill="#000" stroke="none">POSTED</text>
           <text x="614" y="222" fontSize="16" fontWeight="700" fill="#000" stroke="none" data-pl-posted>1,284</text>
         </g>
         <g>
-          <rect x="604" y="360" width="102" height="52" rx="6" fill="#ff4f00" strokeDasharray="4 3" />
+          <rect x="604" y="360" width="102" height="52" rx="6" fill={ACCENT} strokeDasharray="4 3" />
           <text x="614" y="380" fontSize="10" fill="#000" stroke="none">TO OPS</text>
           <text x="614" y="402" fontSize="16" fontWeight="700" fill="#000" stroke="none" data-pl-ops>37</text>
         </g>

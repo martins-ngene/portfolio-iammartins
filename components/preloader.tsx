@@ -1,3 +1,4 @@
+import { ACCENT } from '@/lib/brand'
 // Linux-style boot log shown once per session before the hero. Pure CSS timing
 // so it starts before any JS; lib/motion.ts wipes it away and plays the intro.
 const LINES = [
@@ -27,7 +28,7 @@ export function Preloader() {
         <div key={i} className="boot-line" style={{ ['--i' as string]: i }}>
           {l.startsWith('[  OK  ]') ? (
             <>
-              [<span style={{ color: '#ff4f00' }}>  OK  </span>]{l.slice(8)}
+              [<span style={{ color: ACCENT }}>  OK  </span>]{l.slice(8)}
             </>
           ) : (
             l

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { Analytics } from '@vercel/analytics/next'
 import { site, socials } from '@/lib/content'
+import { ACCENT, ACCENT_INK_LIGHT, ACCENT_INK_DARK } from '@/lib/brand'
 import './globals.css'
 
 // Self-hosted Archivo variable (wght 100-900, wdth 62-125): one file covers
@@ -166,6 +167,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <head>
         {/* Runs before paint: theme (saved or system) and motion gating, so nothing flashes. */}
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
+        <style>{`:root{--accent:${ACCENT};--accent-ink:${ACCENT_INK_LIGHT}}[data-theme='dark']{--accent-ink:${ACCENT_INK_DARK}}`}</style>
       </head>
       <body>
         <a href="#main" className="skip-link">

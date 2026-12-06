@@ -1,119 +1,165 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
-import { site, socials, projects, layers } from '@/lib/content'
+import { useEffect, useMemo, useRef, useState } from 'react'
+import { createShell, type Line } from '@/lib/shell'
 
-type Line = { kind: 'in' | 'out' | 'err'; text: string; href?: string }
-
-const PROMPT = 'guest@iammartins:~$'
-
-const HELP: Line[] = [
-  { kind: 'out', text: 'whoami      who you are talking to' },
-  { kind: 'out', text: 'contact     how to reach me' },
-  { kind: 'out', text: 'projects    what I have built' },
-  { kind: 'out', text: 'stack       the layers I work in' },
-  { kind: 'out', text: 'social      where else I am' },
-  { kind: 'out', text: 'clear       clear the screen' },
+const WELCOME: Line[] = [
+  { kind: 'dim', text: 'Martins OS 6.0 LTS (GNU/Linux 6.12.0-martins x86_64)' },
+  { kind: 'out', text: 'Type help, or try: ls, cat README.md, neofetch, ping eu-central-1, git log --oneline' },
 ]
 
-function run(raw: string): Line[] | 'clear' {
-  const cmd = raw.trim().toLowerCase()
-  if (!cmd) return []
-  if (cmd === 'clear') return 'clear'
-  if (cmd === 'help' || cmd === '?' || cmd === 'ls') return HELP
-  if (cmd === 'whoami')
-    return [
-      { kind: 'out', text: `${site.name}, ${site.role.toLowerCase()}.` },
-      { kind: 'out', text: 'Distributed systems, applied AI and automation.' },
-      { kind: 'out', text: site.location },
-    ]
-  if (cmd === 'contact' || cmd === 'email' || cmd === 'mail')
-    return [{ kind: 'out', text: site.email, href: `mailto:${site.email}` }]
-  if (cmd === 'projects')
-    return projects.map((p) => ({ kind: 'out' as const, text: `${p.name.padEnd(16)}${p.oneLiner}` }))
-  if (cmd === 'stack')
-    return layers.map((l, i) => ({ kind: 'out' as const, text: `L${layers.length - i}  ${l.name}` }))
-  if (cmd === 'social' || cmd === 'links')
-    return socials.map((s) => ({ kind: 'out' as const, text: `${s.label.padEnd(10)}${s.handle}`, href: s.href }))
-  if (cmd.startsWith('sudo'))
-    return [
-      { kind: 'out', text: 'Permission granted. Opening a channel.' },
-      { kind: 'out', text: site.email, href: `mailto:${site.email}?subject=Let%27s%20talk` },
-    ]
-  if (cmd.startsWith('rm ')) return [{ kind: 'err', text: 'rm: refusing to run. This system fails closed.' }]
-  return [{ kind: 'err', text: `${cmd.split(' ')[0]}: command not found. Type help to see what works.` }]
-}
-
 export function Terminal() {
-  const [lines, setLines] = useState<Line[]>([
-    { kind: 'out', text: 'Type help, or try whoami, projects, contact.' },
-  ])
+  const [lines, setLines] = useState<Line[]>(WELCOME)
   const [value, setValue] = useState('')
-  const [history, setHistory] = useState<string[]>([])
+  const [busy, setBusy] = useState(false)
+  const [prompt, setPrompt] = useState('guest@iammartins:~$')
   const [hIdx, setHIdx] = useState(-1)
   const input = useRef<HTMLInputElement>(null)
   const scroller = useRef<HTMLDivElement>(null)
+  const interrupt = useRef<(() => void) | null>(null)
+
+  const shell = useMemo(
+    () =>
+      createShell({
+        print: (ls) => setLines((prev) => [...prev, ...ls].slice(-400)),
+        clear: () => setLines([]),
+        open: (url) => {
+          if (url.startsWith('mailto:')) window.location.href = url
+          else window.open(url, '_blank', 'noopener')
+        },
+        setTheme: (t) => {
+          const html = document.documentElement
+          const next = t === 'toggle' ? (html.dataset.theme === 'dark' ? 'light' : 'dark') : t
+          html.dataset.theme = next
+          try {
+            localStorage.setItem('theme', next)
+          } catch {}
+          return next
+        },
+        sleep: (ms) =>
+          new Promise<boolean>((resolve) => {
+            const id = window.setTimeout(() => {
+              interrupt.current = null
+              resolve(true)
+            }, ms)
+            interrupt.current = () => {
+              clearTimeout(id)
+              interrupt.current = null
+              resolve(false)
+            }
+          }),
+      }),
+    [],
+  )
 
   useEffect(() => {
-    scroller.current?.scrollTo({ top: scroller.current.scrollHeight })
-  }, [lines])
+    const el = scroller.current
+    if (el) el.scrollTop = el.scrollHeight
+  }, [lines, busy])
 
-  const submit = (e: React.FormEvent) => {
+  const submit = async (e: React.FormEvent) => {
     e.preventDefault()
-    const out = run(value)
-    if (out === 'clear') setLines([])
-    else setLines((l) => [...l, { kind: 'in', text: value }, ...out])
-    if (value.trim()) setHistory((h) => [value, ...h].slice(0, 20))
-    setHIdx(-1)
+    if (busy) return
+    const cmd = value
     setValue('')
+    setHIdx(-1)
+    setBusy(true)
+    await shell.exec(cmd)
+    setPrompt(shell.prompt())
+    setBusy(false)
+    requestAnimationFrame(() => input.current?.focus({ preventScroll: true }))
   }
 
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'ArrowUp' && history.length) {
+    const hist = shell.history
+    if (e.ctrlKey && e.key.toLowerCase() === 'c') {
       e.preventDefault()
-      const n = Math.min(hIdx + 1, history.length - 1)
+      if (interrupt.current) interrupt.current()
+      else {
+        setLines((l) => [...l, { kind: 'in', text: value + '^C', cwd: prompt.split(':')[1]?.replace(/\$$/, '') }])
+        setValue('')
+      }
+      return
+    }
+    if (e.ctrlKey && e.key.toLowerCase() === 'l') {
+      e.preventDefault()
+      setLines([])
+      return
+    }
+    if (e.key === 'Tab') {
+      e.preventDefault()
+      const { value: v, options } = shell.complete(value)
+      setValue(v)
+      if (options.length > 1) setLines((l) => [...l, { kind: 'in', text: value, cwd: prompt.split(':')[1]?.replace(/\$$/, '') }, { kind: 'dim', text: options.join('   ') }])
+      return
+    }
+    if (e.key === 'ArrowUp' && hist.length) {
+      e.preventDefault()
+      const n = Math.min(hIdx + 1, hist.length - 1)
       setHIdx(n)
-      setValue(history[n])
+      setValue(hist[hist.length - 1 - n])
     } else if (e.key === 'ArrowDown') {
       e.preventDefault()
       const n = hIdx - 1
       setHIdx(n)
-      setValue(n >= 0 ? history[n] : '')
+      setValue(n >= 0 ? hist[hist.length - 1 - n] : '')
     }
   }
 
+  const color = (k: Line['kind']) =>
+    k === 'err' ? 'text-[#ff7d6e]' : k === 'ok' ? 'text-accent' : k === 'dim' ? 'text-white/45' : 'text-white/80'
+
   return (
     <div
-      className="flex h-[22rem] flex-col overflow-hidden rounded-[var(--shape-lg)] border border-white/12 bg-black font-mono text-[0.8125rem] text-white"
-      onClick={() => input.current?.focus({ preventScroll: true })}
+      className="flex h-[26rem] flex-col overflow-hidden rounded-[var(--shape-lg)] border border-white/12 bg-black font-mono text-[0.8125rem] text-white sm:h-[30rem]"
+      onClick={() => {
+        if (!window.getSelection()?.toString()) input.current?.focus({ preventScroll: true })
+      }}
     >
       <div className="flex items-center gap-2 border-b border-white/12 px-4 py-3 text-white/60" aria-hidden="true">
         <span className="h-2.5 w-2.5 rounded-full border border-white/40" />
         <span className="h-2.5 w-2.5 rounded-full border border-white/40" />
         <span className="h-2.5 w-2.5 rounded-full bg-accent" />
-        <span className="ml-3">ssh guest@iammartins.com</span>
+        <span className="ml-3 truncate">guest@iammartins: bash</span>
+        <span className="ml-auto hidden sm:inline">Tab completes, Ctrl+C stops</span>
       </div>
-      <div ref={scroller} className="flex-1 overflow-y-auto px-4 py-4 leading-relaxed" role="log" aria-live="polite">
+      <div
+        ref={scroller}
+        data-lenis-prevent
+        className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 leading-relaxed"
+        role="log"
+        aria-live="polite"
+      >
         {lines.map((l, i) =>
           l.kind === 'in' ? (
-            <p key={i} className="text-white">
-              <span className="text-accent">{PROMPT}</span> {l.text}
+            <p key={i} className="whitespace-pre-wrap break-words text-white">
+              <span className="text-accent">guest@iammartins</span>
+              <span className="text-white/50">:</span>
+              <span className="text-[#8ab4f8]">{l.cwd ?? '~'}</span>
+              <span className="text-white/50">$</span> {l.text}
             </p>
           ) : (
-            <p key={i} className={`whitespace-pre-wrap ${l.kind === 'err' ? 'text-[#ff7d6e]' : 'text-white/60'}`}>
+            <p key={i} className={`whitespace-pre-wrap break-words ${color(l.kind)}`}>
               {l.href ? (
-                <a href={l.href} className="underline underline-offset-4 text-accent" {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}>
+                <a
+                  href={l.href}
+                  className="underline underline-offset-4"
+                  {...(l.href.startsWith('http') ? { target: '_blank', rel: 'noopener' } : {})}
+                >
                   {l.text}
                 </a>
               ) : (
-                l.text
+                l.text || ' '
               )}
             </p>
           ),
         )}
-        <form onSubmit={submit} className="flex items-center gap-2">
-          <label htmlFor="term-in" className="shrink-0 text-accent">
-            {PROMPT}
+        <form onSubmit={submit} className={`flex items-center gap-2 ${busy ? 'opacity-0' : ''}`}>
+          <label htmlFor="term-in" className="shrink-0">
+            <span className="text-accent">guest@iammartins</span>
+            <span className="text-white/50">:</span>
+            <span className="text-[#8ab4f8]">{prompt.split(':')[1]?.replace(/\$$/, '')}</span>
+            <span className="text-white/50">$</span>
             <span className="sr-only"> Terminal command</span>
           </label>
           <input
@@ -127,9 +173,34 @@ export function Terminal() {
             autoCorrect="off"
             spellCheck={false}
             enterKeyHint="send"
-            className="min-w-0 flex-1 bg-transparent text-[16px] text-white caret-[#ff4f00] outline-none sm:text-[0.8125rem]"
+            aria-describedby="term-help"
+            className="min-w-0 flex-1 bg-transparent text-[16px] text-white caret-accent outline-none sm:text-[0.8125rem]"
           />
         </form>
+        <span id="term-help" className="sr-only">
+          A simulated bash shell. Type help for commands. Tab completes, arrow keys browse history.
+        </span>
+      </div>
+      {/* quick commands for touch users */}
+      <div className="flex gap-2 overflow-x-auto border-t border-white/12 px-3 py-2 [scrollbar-width:none]">
+        {['help', 'ls', 'neofetch', 'git log --oneline', 'ping eu-central-1', 'cat contact.txt', 'sudo hire martins'].map((c) => (
+          <button
+            key={c}
+            type="button"
+            disabled={busy}
+            onClick={async (e) => {
+              e.stopPropagation()
+              if (busy) return
+              setBusy(true)
+              await shell.exec(c)
+              setPrompt(shell.prompt())
+              setBusy(false)
+            }}
+            className="min-h-9 shrink-0 rounded-full border border-white/20 px-3 text-[0.75rem] text-white/80 hover:bg-white/10"
+          >
+            {c}
+          </button>
+        ))}
       </div>
     </div>
   )
