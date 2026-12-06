@@ -251,3 +251,39 @@ html.lenis, html.lenis body { height: auto; }
 [data-vt='to-dark']::view-transition-new(root) { z-index: 2; }
 [data-vt='to-light']::view-transition-old(root) { z-index: 2; }
 [data-vt='to-light']::view-transition-new(root) { z-index: 1; }
+
+/* ---------- Mobile menu ----------
+   A curtain that drops from the header, links rising out of their rows one by one.
+   Closing runs faster and in reverse, so it never feels like the theme reveal. */
+.menu-bar {
+  position: absolute;
+  left: 0;
+  height: 1.6px;
+  width: 100%;
+  background: currentColor;
+  transition: transform 450ms var(--ease-primary);
+}
+.mobile-menu {
+  clip-path: inset(0 0 100% 0);
+  visibility: hidden;
+  transition: clip-path 520ms var(--ease-primary), visibility 0s linear 520ms;
+}
+.mobile-menu[data-open='true'] {
+  clip-path: inset(0 0 0 0);
+  visibility: visible;
+  transition: clip-path 650ms var(--ease-primary), visibility 0s;
+}
+.mobile-menu .menu-link {
+  transform: translateY(105%);
+  transition: transform 380ms var(--ease-primary);
+  transition-delay: calc((5 - var(--i)) * 25ms);
+}
+.mobile-menu[data-open='true'] .menu-link {
+  transform: none;
+  transition: transform 800ms var(--ease-primary);
+  transition-delay: calc(180ms + var(--i) * 60ms);
+}
+.mobile-menu .menu-row { border-bottom-color: transparent; transition: border-color 300ms; }
+.mobile-menu[data-open='true'] .menu-row { border-bottom-color: var(--line); transition-delay: calc(300ms + var(--i) * 60ms); }
+.mobile-menu .menu-foot { opacity: 0; transform: translateY(12px); transition: opacity 250ms, transform 250ms; }
+.mobile-menu[data-open='true'] .menu-foot { opacity: 1; transform: none; transition: opacity 500ms 550ms, transform 600ms var(--ease-primary) 550ms; }

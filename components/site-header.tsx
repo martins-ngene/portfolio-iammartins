@@ -74,31 +74,39 @@ export function SiteHeader() {
               aria-label={open ? 'Close menu' : 'Open menu'}
               onClick={() => setOpen((v) => !v)}
             >
-              <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.6">
-                {open ? <path d="M5 5l10 10M15 5L5 15" /> : <path d="M3 7h14M3 13h14" />}
-              </svg>
+              {/* two bars that rotate into an X */}
+              <span aria-hidden="true" className="relative block h-4 w-5">
+                <span className={`menu-bar top-[3px] ${open ? 'translate-y-[5px] rotate-45' : ''}`} />
+                <span className={`menu-bar top-[13px] ${open ? '-translate-y-[5px] -rotate-45' : ''}`} />
+              </span>
             </button>
           </div>
         </div>
       </header>
 
-      <div id="mobile-nav" hidden={!open} className="fixed inset-0 z-[55] bg-bg pt-[var(--header-h)] lg:hidden">
+      <div
+        id="mobile-nav"
+        data-open={open}
+        aria-hidden={!open}
+        inert={!open}
+        className="mobile-menu fixed inset-0 z-[55] bg-bg pt-[var(--header-h)] lg:hidden"
+      >
         <nav aria-label="Mobile" className="wrap flex h-full flex-col pb-10">
           <ul className="mt-6 flex flex-col">
-            {[...nav, { label: 'Contact', href: '#contact' }].map((item) => (
-              <li key={item.label} className="border-b border-line">
+            {[...nav, { label: 'Contact', href: '#contact' }].map((item, i) => (
+              <li key={item.label} className="menu-row overflow-hidden border-b border-line" style={{ ['--i' as string]: i }}>
                 <a
                   href={item.href}
                   onClick={() => setOpen(false)}
                   {...('external' in item && item.external ? { target: '_blank', rel: 'noopener' } : {})}
-                  className="display flex min-h-16 items-center py-3 text-[2.4rem]"
+                  className="menu-link display flex min-h-16 items-center py-3 text-[2.4rem]"
                 >
                   {item.label}
                 </a>
               </li>
             ))}
           </ul>
-          <div className="label mt-auto flex flex-col gap-2 text-muted">
+          <div className="menu-foot label mt-auto flex flex-col gap-2 text-muted">
             <p className="flex items-start gap-2 text-fg">
               <span className="mt-[0.45em] h-2 w-2 shrink-0 rounded-full bg-accent" aria-hidden="true" />
               {site.availability}
