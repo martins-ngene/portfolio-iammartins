@@ -10,3 +10,6 @@ out/
 .env*.local
 .DS_Store
 *.tsbuildinfo
+
+# Claude outputs
+Claude outputs/
