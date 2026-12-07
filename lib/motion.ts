@@ -33,6 +33,17 @@ export function initMotion() {
 
   // ---------- smooth scroll ----------
   const lenis = new Lenis({ duration: 1.15, smoothWheel: true, anchors: { offset: -64 } })
+  // "#top" links go to scroll position 0. The hero (#top) is transformed by the
+  // overlap effect lower down the page, so measuring it would stop part-way in.
+  const toTop = (e: MouseEvent) => {
+    const a = (e.target as Element | null)?.closest('a[href="#top"]')
+    if (!a) return
+    e.preventDefault()
+    e.stopImmediatePropagation()
+    lenis.scrollTo(0, { duration: Math.min(2, 0.8 + scrollY / 4000) })
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search)
+  }
+  document.addEventListener('click', toTop, true)
   lenis.on('scroll', ScrollTrigger.update)
   const tick = (time: number) => lenis.raf(time * 1000)
   gsap.ticker.add(tick)
@@ -59,6 +70,7 @@ export function initMotion() {
 
   return () => {
     window.removeEventListener('load', onLoad)
+    document.removeEventListener('click', toTop, true)
     ctx.revert()
     gsap.ticker.remove(tick)
     lenis.destroy()
@@ -149,14 +161,17 @@ function marquees() {
     const loop = gsap.fromTo(
       track,
       { xPercent: reverse ? -50 : 0 },
-      { xPercent: reverse ? 0 : -50, duration: 60, ease: 'none', repeat: -1 },
+      { xPercent: reverse ? 0 : -50, duration: 30, ease: 'none', repeat: -1, paused: true },
     )
     const speed = { v: 1 }
     ScrollTrigger.create({
       trigger: track,
       start: 'top bottom',
       end: 'bottom top',
-      onToggle: (self) => (self.isActive ? loop.play() : loop.pause()),
+      onToggle: (self) => {
+        track.classList.toggle('is-live', self.isActive)
+        self.isActive ? loop.play() : loop.pause()
+      },
       onUpdate: (self) => {
         const v = gsap.utils.clamp(-14, 14, self.getVelocity() / 140)
         gsap.fromTo(speed, { v: 1 + Math.abs(v) }, { v: 1, duration: 0.8, ease: 'power2.out', overwrite: true, onUpdate: () => loop.timeScale(speed.v * (self.direction || 1)) })
@@ -434,6 +449,7 @@ function stack() {
 function cards() {
   const list = $$('[data-card]')
   list.forEach((card, i) => {
+    ScrollTrigger.create({ trigger: card, start: 'top bottom', end: 'bottom top', toggleClass: 'is-live' })
     const draws = $$('[data-draw]', card)
     gsap.from(draws, {
       drawSVG: '0%',

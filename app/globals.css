@@ -209,7 +209,9 @@
 main > section, footer { overflow-x: clip; }
 
 /* ---------- Marquee ---------- */
-.marquee-track { display: flex; width: max-content; will-change: transform; }
+.marquee-track { display: flex; width: max-content; }
+/* promote to its own layer only while on screen; a permanent layer this wide is costly on phones */
+.marquee-track.is-live { will-change: transform; }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
@@ -221,7 +223,9 @@ main > section, footer { overflow-x: clip; }
 }
 
 /* Project schematic packet */
-.flow { stroke-dasharray: 14 720; stroke-dashoffset: 734; animation: flow 2.8s linear infinite; }
+.flow { stroke-dasharray: 14 720; stroke-dashoffset: 734; animation: flow 2.8s linear infinite; animation-play-state: paused; }
+/* the packet only runs while its card is on screen (repainting SVG every frame is expensive on phones) */
+.is-live .flow { animation-play-state: running; }
 @keyframes flow { to { stroke-dashoffset: 0; } }
 
 .tab-in { animation: tab-in 500ms var(--ease-emphasized) both; }
