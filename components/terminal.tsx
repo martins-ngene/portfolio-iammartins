@@ -53,6 +53,93 @@ export function Terminal() {
     if (el) el.scrollTop = el.scrollHeight
   }, [lines, busy])
 
+  // The log only takes over wheel/touch scrolling when it actually overflows.
+  // Otherwise it stays out of the way so the page (and Lenis) scroll straight over it.
+  const [overflows, setOverflows] = useState(false)
+  useEffect(() => {
+    const el = scroller.current
+    if (!el) return
+    const check = () => setOverflows(el.scrollHeight > el.clientHeight + 1)
+    check()
+    const ro = new ResizeObserver(check)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [lines])
+
+  // Touch: Android Chrome latches a swipe to the log and won't hand it to the page,
+  // even when the log is at its end. So on touch screens the log is never a native
+  // scroller. We scroll it by hand only while it can move in the swipe's direction,
+  // and otherwise leave the swipe alone so the page scrolls natively, with momentum.
+  const [coarse, setCoarse] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(pointer: coarse)')
+    const on = () => setCoarse(mq.matches)
+    on()
+    mq.addEventListener('change', on)
+    return () => mq.removeEventListener('change', on)
+  }, [])
+  useEffect(() => {
+    const el = scroller.current
+    if (!el || !coarse) return
+    let startX = 0, startY = 0, lastY = 0, lastT = 0, v = 0, raf = 0
+    let mode: 'idle' | 'log' | 'page' = 'idle'
+    const max = () => el.scrollHeight - el.clientHeight
+    const canScroll = (dy: number) => (dy > 0 ? el.scrollTop < max() - 1 : el.scrollTop > 0)
+    const onStart = (e: TouchEvent) => {
+      cancelAnimationFrame(raf)
+      const t = e.touches[0]
+      startX = t.clientX
+      startY = lastY = t.clientY
+      lastT = e.timeStamp
+      v = 0
+      mode = 'idle'
+    }
+    const onMove = (e: TouchEvent) => {
+      if (e.touches.length > 1 || mode === 'page') return
+      const t = e.touches[0]
+      if (mode === 'idle') {
+        const dx = t.clientX - startX, dy = t.clientY - startY
+        if (Math.abs(dy) < 4 || Math.abs(dx) > Math.abs(dy)) return
+        // finger up (dy < 0) means scrolling the content down
+        mode = canScroll(-dy) ? 'log' : 'page'
+        if (mode === 'page') return
+        lastY = startY
+      }
+      const step = lastY - t.clientY
+      const dt = Math.max(1, e.timeStamp - lastT)
+      v = 0.8 * (step / dt) + 0.2 * v
+      lastY = t.clientY
+      lastT = e.timeStamp
+      if (e.cancelable) e.preventDefault()
+      el.scrollTop += step
+    }
+    const onEnd = () => {
+      if (mode !== 'log') return
+      mode = 'idle'
+      let vel = v * 16 // px per frame
+      const glide = () => {
+        if (Math.abs(vel) < 0.5 || !canScroll(vel)) return
+        el.scrollTop += vel
+        vel *= 0.95
+        raf = requestAnimationFrame(glide)
+      }
+      raf = requestAnimationFrame(glide)
+    }
+    el.addEventListener('touchstart', onStart, { passive: true })
+    el.addEventListener('touchmove', onMove, { passive: false })
+    el.addEventListener('touchend', onEnd, { passive: true })
+    el.addEventListener('touchcancel', onEnd, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      el.removeEventListener('touchstart', onStart)
+      el.removeEventListener('touchmove', onMove)
+      el.removeEventListener('touchend', onEnd)
+      el.removeEventListener('touchcancel', onEnd)
+    }
+  }, [coarse])
+
+  const nativeScroll = overflows && !coarse
+
   const submit = async (e: React.FormEvent) => {
     e.preventDefault()
     if (busy) return
@@ -121,8 +208,8 @@ export function Terminal() {
       </div>
       <div
         ref={scroller}
-        data-lenis-prevent
-        className="flex-1 overflow-y-auto overscroll-contain px-4 py-4 leading-relaxed"
+        data-lenis-prevent={nativeScroll || undefined}
+        className={`flex-1 px-4 py-4 leading-relaxed ${nativeScroll ? 'overflow-y-auto' : 'overflow-hidden'}`}
         role="log"
         aria-live="polite"
       >
