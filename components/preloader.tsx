@@ -40,7 +40,7 @@ export function Preloader() {
       </div>
       <div className="absolute right-[clamp(1rem,3vw,2rem)] bottom-[clamp(1rem,3vw,2rem)] text-right">
         <div data-boot-count className="text-[clamp(3rem,10vw,8rem)] leading-none font-extrabold text-white" style={{ fontFamily: 'var(--font-jb-mono)', letterSpacing: '-0.05em' }}>
-          100
+          000
         </div>
       </div>
     </div>
