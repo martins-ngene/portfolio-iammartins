@@ -13,7 +13,7 @@ export const site = {
   twitter: '@martins_ngene',
   blog: 'https://blog.iammartins.com',
   availability: 'Open to engineering-related positions and consulting',
-  availabilityShort: 'Open to work',
+  availabilityShort: 'Open to work and relocation',
   workMode: 'Nigeria (open to relocation)',
 }
 
