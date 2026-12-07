@@ -1,7 +1,8 @@
 import { marquee, proof } from '@/lib/content'
 
 function Row({ reverse }: { reverse?: boolean }) {
-  const items = [...marquee, ...marquee]
+  // one copy per half: the track is two halves and loops at -50%
+  const items = marquee
   return (
     <div className="overflow-hidden" aria-hidden="true">
       <div data-marquee data-reverse={reverse ? '1' : undefined} className="marquee-track">
