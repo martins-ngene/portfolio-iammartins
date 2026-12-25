@@ -74,7 +74,7 @@ function buildFs(): Dir {
             `# ${site.name}`,
             '',
             `${site.role}. Distributed systems, applied AI and automation.`,
-            `Shipping production systems since 2020. ${site.location}.`,
+            `Shipping production systems since 2021. ${site.location}.`,
             '',
             'Try: ls, cat about.txt, cd projects, git log, neofetch, ping lagos-1, help',
           ].join('\n'),
@@ -94,7 +94,7 @@ function buildFs(): Dir {
     }),
     etc: d({
       hostname: f('iammartins'),
-      'os-release': f('NAME="Martins OS"\nVERSION="6.0 (since 2020)"\nID=martins\nPRETTY_NAME="Martins OS 6.0 LTS"'),
+      'os-release': f('NAME="Martins OS"\nVERSION="5.0 (since 2021)"\nID=martins\nPRETTY_NAME="Martins OS 5.0 LTS"'),
       motd: f('Welcome to iammartins.com. Type help to get started.'),
     }),
     var: d({
@@ -558,7 +558,7 @@ export function createShell(io: ShellIO) {
         const info: [string, string][] = [
           ['', 'guest@iammartins'],
           ['', '----------------'],
-          ['OS', 'Martins OS 6.0 LTS (since 2020)'],
+          ['OS', 'Martins OS 5.0 LTS (since 2021)'],
           ['Host', site.name],
           ['Role', site.role],
           ['Kernel', 'TypeScript, Go, Python'],
@@ -598,7 +598,7 @@ export function createShell(io: ShellIO) {
         if (unit === 'martins') {
           o('● martins.service - Senior Full Stack Engineer', 'ok')
           o('     Loaded: loaded (/etc/systemd/system/martins.service; enabled)')
-          o('     Active: active (running) since 2020; 5+ years ago')
+          o('     Active: active (running) since 2021; 5+ years ago')
           o(`     Status: "${site.availability}"`)
           o(`       Mode: ${site.workMode}`)
           return { out, code: 0 }
@@ -659,7 +659,7 @@ export function createShell(io: ShellIO) {
             role: site.role,
             location: site.location,
             work: site.workMode,
-            since: 2020,
+            since: 2021,
             available: true,
             email: site.email,
             stack: ['TypeScript', 'Go', 'Python', 'PostgreSQL', 'AWS'],
@@ -701,7 +701,7 @@ export function createShell(io: ShellIO) {
           return { out, code: 0 }
         }
         if (sub === 'blame') {
-          o('^a41c9e2 (Martins Ngene 2020) everything in this terminal')
+          o('^a41c9e2 (Martins Ngene 2021) everything in this terminal')
           return { out, code: 0 }
         }
         if (sub === 'push') return err('remote: Permission denied to guest. Fork it instead.')

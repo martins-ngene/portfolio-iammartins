@@ -5,7 +5,7 @@ import { createShell, type Line } from '@/lib/shell'
 import { applyTheme } from '@/lib/theme'
 
 const WELCOME: Line[] = [
-  { kind: 'dim', text: 'Martins OS 6.0 LTS (GNU/Linux 6.12.0-martins x86_64)' },
+  { kind: 'dim', text: 'Martins OS 5.0 LTS (GNU/Linux 6.12.0-martins x86_64)' },
   { kind: 'out', text: 'Type help, or try: ls, cat README.md, neofetch, ping eu-central-1, git log --oneline' },
 ]
 

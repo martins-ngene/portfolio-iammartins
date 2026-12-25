@@ -26,7 +26,7 @@ export const socials = [
 ]
 
 export const proof = [
-  { value: 5, suffix: '+', label: 'Years shipping production systems, since 2020' },
+  { value: 5, suffix: '+', label: 'Years shipping production systems, since 2021' },
   { value: 25, suffix: 'h', label: 'Manual work removed every week by one pipeline' },
   { value: 120, prefix: '<', suffix: 'ms', label: 'Search over 5,000+ profiles in ConnectRank' },
   { value: 4, suffix: '', label: 'Companies across three continents' },
