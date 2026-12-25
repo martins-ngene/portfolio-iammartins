@@ -727,7 +727,7 @@ export function createShell(io: ShellIO) {
           ['email', `mailto:${site.email}`],
           ['mail', `mailto:${site.email}`],
           ['blog', site.blog],
-          ['connectrank', 'https://connectrank.flowkeit.com'],
+          ...projects.map((p) => [p.slug, p.links[0].href]),
           ['kryptwarden', 'https://www.kryptwarden.xyz'],
           ['flowkeit', 'https://flowkeit.com'],
         ])

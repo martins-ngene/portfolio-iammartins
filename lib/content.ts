@@ -131,7 +131,7 @@ export const work: Role[] = [
 ]
 
 export type Project = {
-  slug: 'kryptwarden' | 'connectrank'
+  slug: 'kryptwarden' | 'connectrank' | 'callboard' | 'sharescan' | 'wardqueue' | 'qeelnote' | 'evyplex' | 'naechste'
   name: string
   status: string
   oneLiner: string
@@ -169,6 +169,91 @@ export const projects: Project[] = [
     links: [
       { label: 'Open app', href: 'https://connectrank.flowkeit.com' },
       { label: 'Source', href: 'https://github.com/martins-ngene/connectrank' },
+    ],
+  },
+  {
+    slug: 'callboard',
+    name: 'Callboard',
+    status: 'Live on Solana devnet',
+    oneLiner: 'Turns crypto price calls into records nobody can edit.',
+    detail:
+      'Send a call to the Telegram bot in plain words. The agent reads it, prices it on CoinGecko and writes it to Solana as a memo. It then grades every open call on its own and replies with a hit or a miss and the data behind it.',
+    facts: ['Open calls checked every 60 seconds', 'Two on-chain receipts per call: the call and its result', 'Built in a team of three'],
+    stack: ['TypeScript', 'Hono', 'grammY', 'Next.js', 'PostgreSQL', 'Solana'],
+    links: [
+      { label: 'Open app', href: 'https://usecallboard.vercel.app' },
+      { label: 'Demo', href: 'https://youtu.be/lI3Q0CzOxEo' },
+      { label: 'Source', href: 'https://github.com/martins-ngene/callboard' },
+    ],
+  },
+  {
+    slug: 'sharescan',
+    name: 'ShareScan',
+    status: 'Live, Android APK',
+    oneLiner: 'Checks a Solana token before you buy it.',
+    detail:
+      'Share a post with a contract address from X or Telegram and get a plain-language risk verdict. Then swap through your own wallet, watch the token for liquidity pulls and big sells, or flag it on-chain for everyone else.',
+    facts: ['Deterministic risk score from 0 to 100', 'Watched tokens checked every 60 seconds, with push alerts', 'Team build: I own the backend and the Solana program'],
+    stack: ['React Native', 'Expo', 'Hono', 'SQLite', 'Anchor', 'Jupiter'],
+    links: [
+      { label: 'Get the app', href: 'https://github.com/martins-ngene/sharescan/releases/tag/v1.0.0' },
+      { label: 'Demo', href: 'https://youtu.be/UZTDw-nt8cU' },
+      { label: 'Source', href: 'https://github.com/martins-ngene/sharescan' },
+    ],
+  },
+  {
+    slug: 'wardqueue',
+    name: 'Wardqueue',
+    status: 'Live on Atlassian Forge',
+    oneLiner: 'No AI agent touches production until a human clears the queue.',
+    detail:
+      'An approval queue in Jira for actions requested by AI agents. Agents connect over MCP, each request gets a risk score with its reasons, and risky ones wait for a person. Approved actions run once, and every step lands in the audit log.',
+    facts: ['Undecided requests expire after 4 hours', 'Works with Claude Code, Cursor and Rovo Dev', 'Team of three: I own backend and DevOps'],
+    stack: ['Atlassian Forge', 'MCP', 'Rovo', 'TypeScript', 'Forge KVS'],
+    links: [
+      { label: 'Visit site', href: 'https://wardqueue.xyz' },
+      { label: 'Source', href: 'https://github.com/martins-ngene/wardqueue' },
+    ],
+  },
+  {
+    slug: 'qeelnote',
+    name: 'Qeelnote',
+    status: 'Live on Atlassian Forge',
+    oneLiner: 'Remembers every decision a team makes, and catches the ones that clash.',
+    detail:
+      'Qeelnote scans the Confluence pages and Jira comments you choose and suggests decisions, each with the sentence it came from. A person confirms them into one register, and new decisions are compared with the active ones.',
+    facts: ['Nothing becomes a decision without a person confirming it', 'No external network access; AI runs on Forge LLMs', 'Team of three: I own backend and DevOps'],
+    stack: ['Atlassian Forge', 'Forge LLMs', 'Rovo', 'Forge SQL', 'TypeScript'],
+    links: [
+      { label: 'Visit site', href: 'https://qeelnote.xyz' },
+      { label: 'Source', href: 'https://github.com/martins-ngene/qeelnote' },
+    ],
+  },
+  {
+    slug: 'evyplex',
+    name: 'Evyplex',
+    status: 'Live on Atlassian Forge',
+    oneLiner: 'Audit-ready evidence for every change in a Jira release.',
+    detail:
+      'Evyplex traces each work item in a release to its requirements, tests and approvals, and shows what is missing. Once the gaps are closed, it freezes a snapshot with a fingerprint that can be verified later.',
+    facts: ['Templates for SOC 2, ISO 27001, PCI DSS and IEC 62304', 'SHA-256 fingerprint on every snapshot', 'Team of three: I own backend and DevOps'],
+    stack: ['Atlassian Forge', 'Forge SQL', 'Rovo', 'TypeScript'],
+    links: [
+      { label: 'Visit site', href: 'https://evyplex.xyz' },
+      { label: 'Source', href: 'https://github.com/martins-ngene/evyplex' },
+    ],
+  },
+  {
+    slug: 'naechste',
+    name: 'Nächste',
+    status: 'In development',
+    oneLiner: 'Builds Nextcloud apps from a sentence.',
+    detail:
+      'Describe an app in plain English and get real, readable Nextcloud code. Preview it inside a throwaway Nextcloud, then install it into your own, download it or export it to GitHub.',
+    facts: ['Each preview runs in its own short-lived Nextcloud', 'Generated apps checked with php -l, info.xsd and a frontend build', 'Connector app installs into your own instance'],
+    stack: ['Next.js', 'TypeScript', 'PHP', 'Vue', 'OpenAI API', 'Fly Machines'],
+    links: [
+      { label: 'Source', href: 'https://github.com/martins-ngene/naechste' },
     ],
   },
 ]

@@ -11,7 +11,7 @@ export function Projects() {
           id="projects-title"
           command="ls ~/projects --sort=time"
           title="Things I've built"
-          lede="Products and side projects where I owned the architecture end to end."
+          lede="Products, hackathon builds and side projects. Where I worked with a team, the card says so."
         />
 
         {/* stacked cards: each one pins and the previous one recedes beneath it */}
@@ -22,7 +22,7 @@ export function Projects() {
               data-card
               aria-labelledby={`p-${p.slug}`}
               className="proj relative grid origin-top lg:sticky overflow-hidden rounded-[var(--shape-xl)] border border-line bg-surface lg:min-h-[78vh] lg:grid-cols-2"
-              style={{ top: `calc(var(--header-h) + ${i * 14}px)` }}
+              style={{ top: `calc(var(--header-h) + ${i * 8}px)` }}
             >
               <span data-card-shade aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
               <div className="flex flex-col p-6 sm:p-10 lg:p-12">
