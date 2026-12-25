@@ -134,6 +134,8 @@ export type Project = {
   slug: 'kryptwarden' | 'connectrank' | 'callboard' | 'sharescan' | 'wardqueue' | 'qeelnote' | 'evyplex' | 'naechste'
   name: string
   status: string
+  /** Built with other people: shows a "Team project" tag on the card */
+  team?: boolean
   oneLiner: string
   detail: string
   facts: string[]
@@ -175,10 +177,11 @@ export const projects: Project[] = [
     slug: 'callboard',
     name: 'Callboard',
     status: 'Live on Solana devnet',
+    team: true,
     oneLiner: 'Turns crypto price calls into records nobody can edit.',
     detail:
       'Send a call to the Telegram bot in plain words. The agent reads it, prices it on CoinGecko and writes it to Solana as a memo. It then grades every open call on its own and replies with a hit or a miss and the data behind it.',
-    facts: ['Open calls checked every 60 seconds', 'Two on-chain receipts per call: the call and its result', 'Built in a team of three'],
+    facts: ['Open calls checked every 60 seconds', 'Two on-chain receipts per call: the call and its result', 'Team of three: I own backend and DevOps (API, Telegram bot, integrations, deployments)'],
     stack: ['TypeScript', 'Hono', 'grammY', 'Next.js', 'PostgreSQL', 'Solana'],
     links: [
       { label: 'Open app', href: 'https://usecallboard.vercel.app' },
@@ -190,6 +193,7 @@ export const projects: Project[] = [
     slug: 'sharescan',
     name: 'ShareScan',
     status: 'Live, Android APK',
+    team: true,
     oneLiner: 'Checks a Solana token before you buy it.',
     detail:
       'Share a post with a contract address from X or Telegram and get a plain-language risk verdict. Then swap through your own wallet, watch the token for liquidity pulls and big sells, or flag it on-chain for everyone else.',
@@ -205,6 +209,7 @@ export const projects: Project[] = [
     slug: 'wardqueue',
     name: 'Wardqueue',
     status: 'Live on Atlassian Forge',
+    team: true,
     oneLiner: 'No AI agent touches production until a human clears the queue.',
     detail:
       'An approval queue in Jira for actions requested by AI agents. Agents connect over MCP, each request gets a risk score with its reasons, and risky ones wait for a person. Approved actions run once, and every step lands in the audit log.',
@@ -219,6 +224,7 @@ export const projects: Project[] = [
     slug: 'qeelnote',
     name: 'Qeelnote',
     status: 'Live on Atlassian Forge',
+    team: true,
     oneLiner: 'Remembers every decision a team makes, and catches the ones that clash.',
     detail:
       'Qeelnote scans the Confluence pages and Jira comments you choose and suggests decisions, each with the sentence it came from. A person confirms them into one register, and new decisions are compared with the active ones.',
@@ -233,6 +239,7 @@ export const projects: Project[] = [
     slug: 'evyplex',
     name: 'Evyplex',
     status: 'Live on Atlassian Forge',
+    team: true,
     oneLiner: 'Audit-ready evidence for every change in a Jira release.',
     detail:
       'Evyplex traces each work item in a release to its requirements, tests and approvals, and shows what is missing. Once the gaps are closed, it freezes a snapshot with a fingerprint that can be verified later.',
