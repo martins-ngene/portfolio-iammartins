@@ -11,7 +11,7 @@ export function Projects() {
           id="projects-title"
           command="ls ~/projects --sort=time"
           title="Things I've built"
-          lede="Products and side projects where I owned the architecture end to end."
+          lede="Products, hackathon builds and side projects. Where I worked with a team, the card says so."
         />
 
         {/* stacked cards: each one pins and the previous one recedes beneath it */}
@@ -22,16 +22,19 @@ export function Projects() {
               data-card
               aria-labelledby={`p-${p.slug}`}
               className="proj relative grid origin-top lg:sticky overflow-hidden rounded-[var(--shape-xl)] border border-line bg-surface lg:min-h-[78vh] lg:grid-cols-2"
-              style={{ top: `calc(var(--header-h) + ${i * 14}px)` }}
+              style={{ top: `calc(var(--header-h) + ${i * 8}px)` }}
             >
               <span data-card-shade aria-hidden="true" className="pointer-events-none absolute inset-0 z-10 bg-black opacity-0" />
               <div className="flex flex-col p-6 sm:p-10 lg:p-12">
                 <div className="flex items-center justify-between gap-4">
-                  <span className="label text-muted">0{i + 1} / 0{projects.length}</span>
-                  <span className="label inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-muted">
-                    <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${p.status.startsWith('Live') ? 'bg-accent' : 'bg-faint'}`} />
-                    {p.status}
-                  </span>
+                  <span className="label shrink-0 text-muted">0{i + 1} / 0{projects.length}</span>
+                  <div className="flex flex-wrap justify-end gap-2">
+                    {p.team && <span className="label inline-flex items-center rounded-full border border-line px-3 py-1 text-muted">Team project</span>}
+                    <span className="label inline-flex items-center gap-2 rounded-full border border-line px-3 py-1 text-muted">
+                      <span aria-hidden="true" className={`h-1.5 w-1.5 rounded-full ${p.status.startsWith('Live') ? 'bg-accent' : 'bg-faint'}`} />
+                      {p.status}
+                    </span>
+                  </div>
                 </div>
                 <h3 id={`p-${p.slug}`} className="display mt-8 text-[clamp(2.1rem,4.6vw,5.6rem)]">
                   {p.name}

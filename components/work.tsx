@@ -9,7 +9,7 @@ export function Work() {
           id="work-title"
           command="git log --graph --first-parent career"
           title="Where I've shipped"
-          lede="Six years across travel, consulting and product teams. Most recent first, the way git prints it."
+          lede="5+ years across travel, consulting and product teams. Most recent first, the way git prints it."
         />
 
         <div className="relative mt-[clamp(3rem,7vw,6rem)]">
