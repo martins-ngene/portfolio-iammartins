@@ -483,7 +483,7 @@ export function createShell(io: ShellIO) {
         o(new Date().toLocaleString('en-GB', { timeZone: 'Africa/Lagos', dateStyle: 'full', timeStyle: 'medium' }) + ' UTC+1')
         return { out, code: 0 }
       case 'uptime':
-        o(`up ${uptime()} this session, 6 years in production, load average: 0.42, 0.37, 0.31`)
+        o(`up ${uptime()} this session, 5+ years in production, load average: 0.42, 0.37, 0.31`)
         return { out, code: 0 }
       case 'history':
         history.forEach((h, i) => o(`${String(i + 1).padStart(5)}  ${h}`))
@@ -562,7 +562,7 @@ export function createShell(io: ShellIO) {
           ['Host', site.name],
           ['Role', site.role],
           ['Kernel', 'TypeScript, Go, Python'],
-          ['Uptime', `6+ years, ${uptime()} this session`],
+          ['Uptime', `5+ years, ${uptime()} this session`],
           ['Shell', 'bash (with opinions)'],
           ['Packages', 'NestJS, Hasura, PostgreSQL, Redis, K8s, AWS'],
           ['Location', site.workMode],
@@ -598,7 +598,7 @@ export function createShell(io: ShellIO) {
         if (unit === 'martins') {
           o('● martins.service - Senior Full Stack Engineer', 'ok')
           o('     Loaded: loaded (/etc/systemd/system/martins.service; enabled)')
-          o('     Active: active (running) since 2020; 6+ years ago')
+          o('     Active: active (running) since 2020; 5+ years ago')
           o(`     Status: "${site.availability}"`)
           o(`       Mode: ${site.workMode}`)
           return { out, code: 0 }

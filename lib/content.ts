@@ -7,7 +7,7 @@ export const site = {
   role: 'Senior Full Stack Engineer',
   title: 'Martins Ngene: Senior Full Stack Engineer, distributed systems and applied AI',
   description:
-    'Martins Ngene is a senior full stack engineer with 6+ years building distributed systems, event-driven backends and AI automation in TypeScript, Go and Python. Based in Nigeria, working remotely.',
+    'Martins Ngene is a senior full stack engineer with 5+ years building distributed systems, event-driven backends and AI automation in TypeScript, Go and Python. Based in Nigeria, working remotely.',
   email: 'contact@iammartins.com',
   location: 'Nigeria, UTC+1',
   twitter: '@martins_ngene',
@@ -26,7 +26,7 @@ export const socials = [
 ]
 
 export const proof = [
-  { value: 6, suffix: '+', label: 'Years shipping production systems, since 2020' },
+  { value: 5, suffix: '+', label: 'Years shipping production systems, since 2020' },
   { value: 25, suffix: 'h', label: 'Manual work removed every week by one pipeline' },
   { value: 120, prefix: '<', suffix: 'ms', label: 'Search over 5,000+ profiles in ConnectRank' },
   { value: 4, suffix: '', label: 'Companies across three continents' },
