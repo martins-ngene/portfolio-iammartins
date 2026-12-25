@@ -197,7 +197,7 @@ export const projects: Project[] = [
     oneLiner: 'Checks a Solana token before you buy it.',
     detail:
       'Share a post with a contract address from X or Telegram and get a plain-language risk verdict. Then swap through your own wallet, watch the token for liquidity pulls and big sells, or flag it on-chain for everyone else.',
-    facts: ['Deterministic risk score from 0 to 100', 'Watched tokens checked every 60 seconds, with push alerts', 'Team build: I own the backend and the Solana program'],
+    facts: ['Deterministic risk score from 0 to 100', 'Watched tokens checked every 60 seconds, with push alerts', 'Team build: I own the backend and Smart Contract (Solana program)'],
     stack: ['React Native', 'Expo', 'Hono', 'SQLite', 'Anchor', 'Jupiter'],
     links: [
       { label: 'Get the app', href: 'https://github.com/martins-ngene/sharescan/releases/tag/v1.0.0' },
