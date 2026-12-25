@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { ACCENT } from '@/lib/brand'
 /* Black line art on orange. Paths marked data-draw are drawn in by DrawSVG when
    the card arrives; the .flow dash keeps a packet running along the main path. */
@@ -20,10 +21,20 @@ function Box({ x, y, w, h = 48, label, sub, solid }: BoxProps) {
   )
 }
 
-const Wire = ({ d, dashed }: { d: string; dashed?: boolean }) => (
-  // DrawSVG overwrites stroke-dasharray, so dashed wires are not drawn in
-  <path data-draw={dashed ? undefined : true} d={d} fill="none" stroke="#000" strokeWidth={1.3} strokeDasharray={dashed ? '3 5' : undefined} />
-)
+function Wire({ d, dashed }: { d: string; dashed?: boolean }) {
+  const id = useId()
+  if (!dashed) return <path data-draw d={d} fill="none" stroke="#000" strokeWidth={1.3} />
+  // DrawSVG animates stroke-dasharray, which would erase the dashes, so it draws
+  // a solid mask instead and the dashed line is revealed along with it.
+  return (
+    <>
+      <mask id={id} maskUnits="userSpaceOnUse" x={0} y={0} width={480} height={270}>
+        <path data-draw d={d} fill="none" stroke="#fff" strokeWidth={6} />
+      </mask>
+      <path d={d} fill="none" stroke="#000" strokeWidth={1.3} strokeDasharray="3 5" mask={`url(#${id})`} />
+    </>
+  )
+}
 const Flow = ({ d }: { d: string }) => (
   <path className="flow" d={d} fill="none" stroke="#000" strokeWidth={4} strokeLinecap="square" />
 )
